@@ -139,6 +139,9 @@ body{
 .flag{font-size:11px;padding:2px 7px;border-radius:4px;font-weight:600}
 .flag.ok{background:var(--ok-soft);color:var(--ok)}
 .flag.care{background:var(--accent-soft);color:var(--accent)}
+button.flag{border:0;font-family:inherit;cursor:pointer;min-height:22px;line-height:1}
+button.flag:hover{box-shadow:0 0 0 1px var(--ok) inset}
+body.shared-mode .seg{display:none}
 
 /* 播放器 */
 .player{margin-top:11px;border-radius:12px;overflow:hidden;border:1px solid var(--rule);background:#000}
@@ -146,6 +149,20 @@ body{
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .player-bar{display:flex;gap:8px;align-items:center;padding:7px 10px;background:var(--surface);border-top:1px solid var(--rule);font-size:11.5px;color:var(--muted)}
 .player-bar a{color:var(--muted)}
+
+/* 分享出去的单条视图 */
+body.shared-mode .panel,
+body.shared-mode .pitch,
+body.shared-mode .ep-head-bar,
+body.shared-mode .reco-desc,
+body.shared-mode .reco,
+body.shared-mode .foot{display:none}
+.shared{padding-top:26px}
+.shared-eyebrow{font-size:10.5px;letter-spacing:.16em;color:var(--muted);font-weight:600;margin:0 0 10px;font-family:var(--mono)}
+.shared-title{font-family:var(--serif);font-size:23px;line-height:1.36;margin:0 0 10px;letter-spacing:.01em;text-wrap:balance}
+.shared .player{margin-top:14px}
+.shared-note{margin:14px 0 0;font-size:12px;color:var(--muted);line-height:1.7}
+.shared-back{display:inline-block;margin-top:20px;font-size:12.5px;color:var(--muted)}
 
 /* 添加客户 */
 .sheet{position:fixed;inset:0;z-index:40;display:none}
@@ -252,10 +269,21 @@ body[data-view="client"] .pitch{padding-top:26px}
     <b>关于这一页</b><br>
     客户是虚构的，用于演示"按画像选片"。视频是真实存在的 B 站内容，播放和点赞是抓取时的数据。<br><br>
     <b>为什么能直接在页面里播：</b>用的是 B 站官方的嵌入播放器（player.bilibili.com），不是把视频搬到别处——内容仍由 B 站提供、由 B 站计播放，版权归原 UP 主。<br><br>
-    标<b>可转发</b>的适合让客户看到；标<b>内部参考</b>的多是批评行业的报道，代理人自己看得有用，转给客户会反噬。
+    标<b>可转发</b>的适合让客户看到，点一下就会复制这条视频的专属链接——客户在微信里打开，直接就是这条视频和播放器，不用跳 B 站。<br><br>
+    标<b>内部参考</b>的多是批评行业的报道，代理人自己看得有用，转给客户会反噬。
   </div>
 
 </div>
+
+<!-- 客户打开的分享视图 -->
+<section class="shared" id="sharedView" hidden>
+  <p class="shared-eyebrow">分享给你的内容</p>
+  <h1 class="shared-title" id="sharedTitle"></h1>
+  <div class="stats" id="sharedStats"></div>
+  <div class="player" id="sharedPlayer"></div>
+  <p class="shared-note">内容来自微信外部的 B 站，由原 UP 主创作。播放统计归 B 站。</p>
+  <a class="shared-back" href="#" id="sharedBack">查看完整目录</a>
+</section>
 
 <!-- 添加客户 -->
 <div class="sheet" id="sheet" aria-hidden="true">
@@ -477,7 +505,7 @@ body[data-view="client"] .pitch{padding-top:26px}
             : '和这个客户的处境有交集，先看看再决定。');
       var flag = v.use === 'internal'
         ? '<span class="flag care">内部参考</span>'
-        : '<span class="flag ok">可转发</span>';
+        : '<button class="flag ok" type="button" data-share="' + esc(v.bvid) + '">可转发</button>';
       return '<li class="ep" data-ep="' + esc(v.bvid) + '">'
         + '<h3><button type="button" data-play="' + esc(v.bvid) + '">' + esc(v.title) + '</button></h3>'
         + '<div class="stats"><span class="play">▶ ' + fmt(v.play) + '</span><span>赞 ' + fmt(v.like) + '</span><span>' + esc(v.dur) + '</span><span>' + esc(v.date) + '</span><span>' + esc(v.author) + '</span></div>'
@@ -533,6 +561,9 @@ body[data-view="client"] .pitch{padding-top:26px}
     var play = t.closest && t.closest('[data-play]');
     if(play){ togglePlayer(play.getAttribute('data-play')); return; }
 
+    var shareBtn = t.closest && t.closest('[data-share]');
+    if(shareBtn){ shareToClient(shareBtn.getAttribute('data-share')); return; }
+
     var copyBtn = t.closest && t.closest('[data-copy]');
     if(copyBtn){ copyText(copyBtn.getAttribute('data-copy')); return; }
   });
@@ -578,7 +609,7 @@ body[data-view="client"] .pitch{padding-top:26px}
       var reason = (c.reasons && c.reasons[v.bvid]) || (item.matched.length
         ? '画像里提到「' + item.matched.slice(0,2).join('」「') + '」，这条正好' + v.covers + '。'
         : '和这个客户的处境有交集，先看看再决定。');
-      var flag = v.use === 'internal' ? '<span class="flag care">内部参考</span>' : '<span class="flag ok">可转发</span>';
+      var flag = v.use === 'internal' ? '<span class="flag care">内部参考</span>' : '<button class="flag ok" type="button" data-share="' + esc(v.bvid) + '">可转发</button>';
       return '<li class="ep" data-ep="' + esc(v.bvid) + '">'
         + '<h3><button type="button" data-play="' + esc(v.bvid) + '">' + esc(v.title) + '</button></h3>'
         + '<div class="stats"><span class="play">▶ ' + fmt(v.play) + '</span><span>赞 ' + fmt(v.like) + '</span><span>' + esc(v.dur) + '</span><span>' + esc(v.date) + '</span><span>' + esc(v.author) + '</span></div>'
@@ -635,6 +666,44 @@ body[data-view="client"] .pitch{padding-top:26px}
     $('vClient').setAttribute('aria-pressed', String(v === 'client'));
   }
 
+  /* ───────── 转发给客户 ───────── */
+  function shareUrl(bvid){
+    return location.origin + location.pathname + '#' + bvid;
+  }
+  function shareToClient(bvid){
+    copyText(shareUrl(bvid));
+    toast('已复制，粘到聊天框发给客户，她点开就能看');
+  }
+  function handleHash(){
+    var m = (location.hash || '').replace('#', '');
+    if(/^BV/.test(m)) enterShared(m);
+    else exitShared();
+  }
+  function enterShared(bvid){
+    var v = null;
+    for(var i = 0; i < VIDEOS.length; i++){ if(VIDEOS[i].bvid === bvid){ v = VIDEOS[i]; break; } }
+    if(!v) return;
+    document.body.classList.add('shared-mode');
+    var box = $('sharedView');
+    box.hidden = false;
+    $('sharedTitle').textContent = v.title;
+    $('sharedStats').innerHTML = '<span class="play">▶ ' + fmt(v.play) + '</span><span>赞 ' + fmt(v.like) + '</span><span>' + esc(v.dur) + '</span><span>' + esc(v.date) + '</span><span>' + esc(v.author) + '</span>';
+    $('sharedPlayer').innerHTML = '<div class="ratio"><iframe src="https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(bvid)
+      + '&page=1&high_quality=1&danmaku=0&autoplay=0" allowfullscreen="true" scrolling="no" frameborder="0" referrerpolicy="no-referrer-when-downgrade"></iframe></div>'
+      + '<div class="player-bar"><span>内容由 B 站提供 · 原 UP 主版权</span><span style="flex:1"></span>'
+      + '<a href="https://www.bilibili.com/video/' + esc(bvid) + '" target="_blank" rel="noopener">在浏览器打开</a></div>';
+    window.scrollTo(0, 0);
+  }
+  function exitShared(){
+    document.body.classList.remove('shared-mode');
+    $('sharedView').hidden = true;
+  }
+  $('sharedBack').addEventListener('click', function(e){
+    e.preventDefault();
+    if(location.hash){ location.hash = ''; }
+    handleHash();
+  });
+
   /* ───────── 复制 ───────── */
   function fallbackCopy(text){
     var ta = document.createElement('textarea');
@@ -666,6 +735,8 @@ body[data-view="client"] .pitch{padding-top:26px}
   loadStore();
   if(!CUSTOMERS.some(function(c){ return c.id === state.currentId; })) state.currentId = CUSTOMERS[0].id;
   renderAll();
+  handleHash();
+  window.addEventListener('hashchange', handleHash);
 })();
 </script>
 </body>
