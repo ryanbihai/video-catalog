@@ -97,6 +97,11 @@ body{
 .memo-edit{margin-left:auto;align-self:flex-start;flex:none;min-height:30px;padding:0 11px;border-radius:99px;cursor:pointer;border:1px solid var(--rule-strong);background:var(--surface);color:var(--muted);font:600 11.5px/1 var(--sans)}
 .memo-edit:hover{color:var(--accent);border-color:var(--accent)}
 
+.share-client{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:11px 14px;margin:0 0 11px;border-radius:11px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+.share-client span{font:700 13.5px/1.25 var(--sans)}
+.share-client small{font:400 11.5px/1.35 var(--sans);opacity:.86}
+.share-client:active{transform:translateY(1px)}
+
 .show-desc{font-size:13px;line-height:1.85;color:var(--muted);margin:0;padding:12px 14px;background:var(--surface);border:1px solid var(--rule);border-radius:12px}
 .memo-box{margin:8px 0 4px}
 .memo-label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:6px}
@@ -157,6 +162,40 @@ body.shared-mode .ep-head-bar,
 body.shared-mode .reco-desc,
 body.shared-mode .reco,
 body.shared-mode .foot{display:none}
+
+/* 客户打开的专属推荐页 */
+body.client-mode .panel,
+body.client-mode .pitch,
+body.client-mode .ep-head-bar,
+body.client-mode .reco-desc,
+body.client-mode .reco,
+body.client-mode .foot,
+body.client-mode .seg,
+body.client-mode .ai-badge{display:none}
+
+.client,.shared{
+  max-width:700px;margin:0 auto;padding-top:18px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-bottom:20px;
+}
+.client-top{display:flex;align-items:center;gap:10px;padding-bottom:15px;border-bottom:1px solid var(--rule)}
+.client-ava{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:16px;font-weight:700;color:#fff;background:linear-gradient(148deg,var(--accent) 0%,#A80020 100%)}
+.client-who{font-size:13.5px;font-weight:600;line-height:1.3}
+.client-role{font-size:11.5px;color:var(--muted);margin-top:1px}
+.client-greet{font-family:var(--serif);font-size:24px;line-height:1.36;margin:22px 0 12px;letter-spacing:.01em;text-wrap:balance}
+.client-note{font-size:14px;color:var(--muted);line-height:1.85;margin:0 0 6px}
+.client-list{margin-top:6px}
+.client-item{padding:15px 0;border-bottom:1px solid var(--rule)}
+.client-item:last-child{border-bottom:0}
+.client-item h3{font-size:15px;line-height:1.45;margin:0 0 6px;font-weight:650;text-wrap:balance}
+.client-item .stats{margin-bottom:7px}
+.client-item .covers{margin:0 0 9px;font-size:12.5px;color:var(--muted)}
+.client-item .player{margin-top:10px}
+.client-sign{margin-top:26px;padding-top:16px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);line-height:1.9}
+.client-sign p{margin:0 0 8px}
+.client-sign b{display:block;color:var(--ink);font-family:var(--serif);font-size:15px;letter-spacing:.02em}
+.client-sign .tel{font-variant-numeric:tabular-nums}
 .shared{padding-top:26px}
 .shared-eyebrow{font-size:10.5px;letter-spacing:.16em;color:var(--muted);font-weight:600;margin:0 0 10px;font-family:var(--mono)}
 .shared-title{font-family:var(--serif);font-size:23px;line-height:1.36;margin:0 0 10px;letter-spacing:.01em;text-wrap:balance}
@@ -238,6 +277,11 @@ body[data-view="client"] .pitch{padding-top:26px}
         <button class="memo-edit" id="memoEdit" type="button">编辑备忘</button>
       </div>
 
+      <button class="share-client" id="shareClient" type="button">
+        <span>转发给客户</span>
+        <small>生成专属链接，客户点开只看得到为她挑的内容</small>
+      </button>
+
       <div class="memo">
         <p class="show-desc" id="profile"></p>
         <div class="memo-box" id="memoBox" hidden>
@@ -274,6 +318,25 @@ body[data-view="client"] .pitch{padding-top:26px}
   </div>
 
 </div>
+
+<!-- 客户打开的专属推荐页 -->
+<section class="client" id="clientView" hidden>
+  <div class="client-top">
+    <span class="client-ava" id="clientAva">张</span>
+    <div>
+      <div class="client-who" id="clientWho">张伟</div>
+      <div class="client-role" id="clientRole">保险顾问</div>
+    </div>
+  </div>
+  <h1 class="client-greet" id="clientGreet"></h1>
+  <p class="client-note" id="clientNote"></p>
+  <div class="client-list" id="clientList"></div>
+  <div class="client-sign">
+    <p>有疑问随时找我，微信或电话都行。</p>
+    <b id="signName">张伟</b>
+    <span class="tel" id="signTel"></span>
+  </div>
+</section>
 
 <!-- 客户打开的分享视图 -->
 <section class="shared" id="sharedView" hidden>
@@ -356,6 +419,13 @@ body[data-view="client"] .pitch{padding-top:26px}
     { bvid:'BV1fqhB6JEwF', title:'小米 SU7 磕底盘电池，全损 33.5 万案例', author:'阿泽讲全损', play:525065, like:8414, dur:'3:51', date:'2026-09-21',
       tags:['车险','理赔','全损'], use:'forward', covers:'拆解车险理赔谈判' }
   ];
+
+  /* ───────── 代理人信息 · 改这里 ───────── */
+  var ADVISOR = {
+    name: '张伟',
+    role: '保险顾问 · 明亚经纪',
+    tel: '138 0000 0000'
+  };
 
   /* ───────── 客户池 ───────── */
   var CUSTOMERS = [
@@ -521,7 +591,8 @@ body[data-view="client"] .pitch{padding-top:26px}
 
   /* ───────── 播放器 ───────── */
   function togglePlayer(bvid){
-    var li = document.querySelector('[data-ep="' + bvid + '"]');
+    var li = document.querySelector('.client-item[data-ep="' + bvid + '"]')
+          || document.querySelector('[data-ep="' + bvid + '"]');
     if(!li) return;
     var existing = li.querySelector('.player');
     if(existing){ existing.remove(); return; }
@@ -566,6 +637,12 @@ body[data-view="client"] .pitch{padding-top:26px}
 
     var copyBtn = t.closest && t.closest('[data-copy]');
     if(copyBtn){ copyText(copyBtn.getAttribute('data-copy')); return; }
+  });
+
+  $('shareClient').addEventListener('click', function(){
+    var c = currentCustomer();
+    copyText(clientLink(c));
+    toast('专属链接已复制，粘到聊天框发给' + (c.name || '客户'));
   });
 
   $('memoEdit').addEventListener('click', function(){
@@ -676,8 +753,60 @@ body[data-view="client"] .pitch{padding-top:26px}
   }
   function handleHash(){
     var m = (location.hash || '').replace('#', '');
-    if(/^BV/.test(m)) enterShared(m);
-    else exitShared();
+    exitShared();
+    exitClient();
+    if(/^BV/.test(m)) { enterShared(m); return; }
+    if(m.indexOf('c-') === 0) { enterClientView(m); }
+  }
+
+  /* 客户专属页：链接自包含客户名与关注点，不依赖对方浏览器里的数据 */
+  function clientLink(c){
+    var tags = (c.tags && c.tags.length) ? c.tags : extractTags(c.profile || '');
+    var payload = (c.name || '您') + '|' + tags.join(',');
+    return location.origin + location.pathname + '#c-' + encodeURIComponent(payload);
+  }
+
+  function enterClientView(h){
+    var payload;
+    try { payload = decodeURIComponent(h.slice(2)); } catch(e){ return; }
+    var parts = payload.split('|');
+    var name = parts[0] || '您';
+    var tags = (parts[1] || '').split(',').filter(Boolean);
+    if(!tags.length) return;
+
+    var temp = { id:'__client__', name:name, tags:tags, profile:tags.join(' ') };
+    var picked = recommend(temp).filter(function(x){ return x.v.use === 'forward'; }).slice(0, 5);
+    if(!picked.length) return;
+
+    document.body.classList.add('client-mode');
+    var box = $('clientView');
+    box.hidden = false;
+
+    $('clientAva').textContent = (ADVISOR.name || '?').slice(0, 1);
+    $('clientWho').textContent = ADVISOR.name;
+    $('clientRole').textContent = ADVISOR.role;
+    $('clientGreet').textContent = name + '，您好';
+    $('clientNote').textContent = '上次聊到您在意的' + tags.slice(0, 3).join('、')
+      + '这些，我挑了几条讲得比较清楚的，有空可以看看。看完有什么想法，随时找我聊。';
+
+    $('clientList').innerHTML = picked.map(function(item){
+      var v = item.v;
+      return '<article class="client-item" data-ep="' + esc(v.bvid) + '">'
+        + '<h3>' + esc(v.title) + '</h3>'
+        + '<div class="stats"><span class="play">▶ ' + fmt(v.play) + '</span><span>' + esc(v.dur) + '</span><span>' + esc(v.date) + '</span><span>' + esc(v.author) + '</span></div>'
+        + '<p class="covers">这条讲的是：' + esc(v.covers) + '</p>'
+        + '<button class="btn solid" type="button" data-play="' + esc(v.bvid) + '">播放</button>'
+        + '</article>';
+    }).join('');
+
+    $('signName').textContent = ADVISOR.name;
+    $('signTel').textContent = ADVISOR.tel;
+    window.scrollTo(0, 0);
+  }
+
+  function exitClient(){
+    document.body.classList.remove('client-mode');
+    $('clientView').hidden = true;
   }
   function enterShared(bvid){
     var v = null;
