@@ -734,16 +734,6 @@ body[data-view="client"] .pitch{padding-top:26px}
         + '<button type="button" data-memo-cancel="' + esc(c.id) + '">取消</button></div>'
       : '<p class="show-desc">' + esc(c.profile || '还没有写画像。点下面「编辑画像」，写几句客户的具体情况，推荐会跟着重排。') + '</p>';
 
-    var letter = LETTERS[c.name];
-    var letterInfo = '';
-    if(letter){
-      var vcount = 0;
-      for(var li = 0; li < letter.blocks.length; li++) if(letter.blocks[li].t === 'v') vcount++;
-      letterInfo = '<div class="letter-row"><span class="letter-badge">短文</span>'
-        + '<span class="letter-name">《' + esc(letter.title) + '》</span>'
-        + '<span class="letter-meta">' + vcount + ' 段视频</span></div>';
-    }
-
     return '<details class="cust-card" data-card="' + esc(c.id) + '"' + (open ? ' open' : '') + '>'
       + '<summary class="cc-head">'
       + '<span class="cc-ava" aria-hidden="true">' + esc((c.name || '?').slice(0,1)) + '</span>'
@@ -752,7 +742,6 @@ body[data-view="client"] .pitch{padding-top:26px}
       + '</summary>'
       + '<div class="cc-body">'
       + profileBlock
-      + letterInfo
       + '<div class="memo-tags">' + tags.map(function(t){ return '<span>' + esc(t) + '</span>'; }).join('') + '</div>'
       + '<div class="cc-acts">'
       + '<button class="share-client" type="button" data-share-cust="' + esc(c.id) + '">'
@@ -955,33 +944,23 @@ body[data-view="client"] .pitch{padding-top:26px}
     $('clientWho').textContent = ADVISOR.name;
     $('clientRole').textContent = ADVISOR.role;
 
-    var letter = LETTERS[name];
-    if(letter){
-      // 有短文：正文 + 段落里配视频
-      $('clientGreet').hidden = true;
-      $('clientNote').hidden = true;
-      $('clientGreet').textContent = '';
-      $('clientNote').textContent = '';
-      $('clientList').innerHTML = renderLetter(letter);
-    } else {
-      var temp = { id:'__client__', name:name, tags:tags, profile:tags.join(' ') };
-      var picked = recommend(temp, 6).filter(function(x){ return x.v.use === 'forward'; }).slice(0, 5);
-      if(!picked.length) return;
-      $('clientGreet').hidden = false;
-      $('clientNote').hidden = false;
-      $('clientGreet').textContent = name + '，您好';
-      $('clientNote').textContent = '上次聊到您在意的' + tags.slice(0, 3).join('、')
-        + '这些，我挑了几条讲得比较清楚的，有空可以看看。看完有什么想法，随时找我聊。';
-      $('clientList').innerHTML = picked.map(function(item){
-        var v = item.v;
-        return '<article class="client-item" data-ep="' + esc(v.bvid) + '">'
-          + '<h3>' + esc(v.title) + '</h3>'
-          + '<div class="stats"><span class="play">▶ ' + fmt(v.play) + '</span><span>' + esc(v.dur) + '</span><span>' + esc(v.date) + '</span><span>' + esc(v.author) + '</span></div>'
-          + '<p class="covers">这条讲的是：' + esc(v.covers) + '</p>'
-          + '<button class="btn solid" type="button" data-play="' + esc(v.bvid) + '">播放</button>'
-          + '</article>';
-      }).join('');
-    }
+    var temp = { id:'__client__', name:name, tags:tags, profile:tags.join(' ') };
+    var picked = recommend(temp, 6).filter(function(x){ return x.v.use === 'forward'; }).slice(0, 5);
+    if(!picked.length) return;
+    $('clientGreet').hidden = false;
+    $('clientNote').hidden = false;
+    $('clientGreet').textContent = name + '，您好';
+    $('clientNote').textContent = '上次聊到您在意的' + tags.slice(0, 3).join('、')
+      + '这些，我挑了几条讲得比较清楚的，有空可以看看。看完有什么想法，随时找我聊。';
+    $('clientList').innerHTML = picked.map(function(item){
+      var v = item.v;
+      return '<article class="client-item" data-ep="' + esc(v.bvid) + '">'
+        + '<h3>' + esc(v.title) + '</h3>'
+        + '<div class="stats"><span class="play">▶ ' + fmt(v.play) + '</span><span>' + esc(v.dur) + '</span><span>' + esc(v.date) + '</span><span>' + esc(v.author) + '</span></div>'
+        + '<p class="covers">这条讲的是：' + esc(v.covers) + '</p>'
+        + '<button class="btn solid" type="button" data-play="' + esc(v.bvid) + '">播放</button>'
+        + '</article>';
+    }).join('');
 
     $('signName').textContent = ADVISOR.name;
     $('signTel').textContent = ADVISOR.tel;
