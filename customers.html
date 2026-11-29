@@ -220,6 +220,24 @@ body.client-mode .ai-badge{display:none}
 .client-sign p{margin:0 0 8px}
 .client-sign b{display:block;color:var(--ink);font-family:var(--serif);font-size:15px;letter-spacing:.02em}
 .client-sign .tel{font-variant-numeric:tabular-nums}
+
+/* 短文 */
+.lt-kicker{font-size:10.5px;letter-spacing:.16em;color:var(--accent);font-weight:700;margin:22px 0 9px;font-family:var(--mono)}
+.lt-title{font-family:var(--serif);font-size:26px;line-height:1.32;margin:0 0 15px;letter-spacing:.01em;text-wrap:balance}
+.lt-intro{font-size:15.5px;line-height:1.95;color:var(--ink);margin:0 0 20px;padding-left:13px;border-left:3px solid var(--gold)}
+.lt-h{font-family:var(--serif);font-size:18px;margin:26px 0 10px;letter-spacing:.01em}
+.lt-p{font-size:15px;line-height:1.95;color:var(--ink);margin:0 0 15px}
+.lt-video{margin:16px 0 20px;padding:14px;border:1px solid var(--rule);border-radius:12px;background:var(--surface)}
+.lt-vlabel{font-size:10.5px;letter-spacing:.12em;color:var(--muted);font-family:var(--mono)}
+.lt-vtitle{font-size:14.5px;line-height:1.45;margin:6px 0 7px;font-weight:650;text-wrap:balance}
+.lt-video .stats{margin-bottom:9px}
+.lt-video .player{margin-top:10px}
+.lt-close{font-size:15px;line-height:1.95;color:var(--muted);margin:22px 0 0;padding-top:14px;border-top:1px solid var(--rule)}
+
+.letter-row{display:flex;align-items:center;gap:7px;margin-top:10px;padding:8px 10px;border-radius:9px;background:var(--gold-soft);border:1px solid #EEE2C8;font-size:12.5px;min-width:0}
+.letter-badge{font-size:10.5px;font-weight:700;color:#8A6D2E;background:rgba(255,255,255,.8);padding:1px 6px;border-radius:4px;flex:none}
+.letter-name{font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.letter-meta{color:var(--muted);margin-left:auto;white-space:nowrap;flex:none}
 .shared{padding-top:26px}
 .shared-eyebrow{font-size:10.5px;letter-spacing:.16em;color:var(--muted);font-weight:600;margin:0 0 10px;font-family:var(--mono)}
 .shared-title{font-family:var(--serif);font-size:23px;line-height:1.36;margin:0 0 10px;letter-spacing:.01em;text-wrap:balance}
@@ -434,7 +452,19 @@ body[data-view="client"] .pitch{padding-top:26px}
     { bvid:'BV1oaeVzqERZ', title:'养老并轨难度大的背后原因', author:'魔牙频道', play:2032754, like:148054, dur:'7:25', date:'2025-08-24',
       tags:['养老','制度','养老金','政策'], use:'internal', covers:'讲养老金并轨为什么难' },
     { bvid:'BV1bA411o7MC', title:'出大事了，社科院预计，养老金在2028年就将耗尽！', author:'堵钱眼的申公豹', play:1130452, like:53733, dur:'2:25', date:'2023-01-17',
-      tags:['养老','养老金','政策','焦虑'], use:'internal', covers:'焦虑向的说法，客户很可能在网上刷到过' }
+      tags:['养老','养老金','政策','焦虑'], use:'internal', covers:'焦虑向的说法，客户很可能在网上刷到过' },
+
+    /* 体检异常 */
+    { bvid:'BV1va41147dP', title:'每3人中就有1人确诊甲状腺结节？癌变几率有多大？一定要切除吗？', author:'整形医生肖一丁', play:1087099, like:73155, dur:'15:01', date:'2022-09-13',
+      tags:['甲状腺结节','甲状腺','体检','结节'], use:'forward', covers:'讲清楚 TI-RADS 分级和"要不要切"' },
+    { bvid:'BV11a4y1Z7EB', title:'脂肪肝的7个迹象，如何逆转脂肪肝？', author:'黄石说营养', play:423731, like:3078, dur:'7:16', date:'2022-06-20',
+      tags:['脂肪肝','体检','逆转','肝'], use:'forward', covers:'讲脂肪肝怎么靠减重逆转' },
+    { bvid:'BV12XdKBiEXY', title:'空腹血糖"三部曲"：5.6 / 6.1 / 7.0，三个数字分别预示什么？', author:'急诊喻医生', play:34803, like:800, dur:'6:13', date:'2023-11-08',
+      tags:['血糖','空腹血糖','糖尿病前期','体检'], use:'forward', covers:'把血糖的几个关键节点讲明白' },
+    { bvid:'BV1j9p46hER6', title:'空腹血糖只高一点点，比如 6.3，到底是没事儿还是快要糖尿病了？', author:'鹤立烟雨', play:11857, like:621, dur:'3:06', date:'2024-05-16',
+      tags:['血糖','空腹血糖','糖尿病前期','体检'], use:'forward', covers:'直接回答"6.3 到底要不要紧"' },
+    { bvid:'BV1kj1jYKEVd', title:'血脂高怎么办？注意4点，血脂自然降下来', author:'心血管汤医生', play:1986, like:61, dur:'1:53', date:'2024-03-11',
+      tags:['血脂','胆固醇','甘油三酯','体检'], use:'forward', covers:'讲血脂的日常调节办法' }
   ];
 
   /* ───────── 代理人信息 · 改这里 ───────── */
@@ -511,8 +541,85 @@ body[data-view="client"] .pitch{padding-top:26px}
         'BV1P3SkBSEVJ':'他每月 6000，够不够花得先算清楚。这条讲计算方法，能直接对上他的账。',
         'BV1TR4y1G749':'他大概没想过"人走了钱怎么办"。这条能把"留给家里人"这个话题打开。'
       }
+    },
+    {
+      id:'chenli',
+      name:'陈立', meta:'45 岁 · IT 公司中层',
+      profile:'刚做完年度体检，报告上有几项箭头：总胆固醇 6.2、甘油三酯 2.8、空腹血糖 6.3、中度脂肪肝、甲状腺结节 TI-RADS 3 类。他自己说"没什么感觉"，但太太开始催他看看。',
+      tags:['血糖','血脂','脂肪肝','甲状腺结节','体检'],
+      reasons:{
+        'BV1j9p46hER6':'他的空腹血糖正好卡在 6.3，这条直接回答"到底要不要紧"。',
+        'BV11a4y1Z7EB':'脂肪肝是少数能逆转的，这条讲清楚要做什么。',
+        'BV1va41147dP':'TI-RADS 3 类最容易让人瞎担心，这条把分级讲明白了。'
+      }
     }
   ];
+
+  /* ───────── 短文：客户打开看到的那封信 ─────────
+     长文负责主旨，提到哪个观点就配哪条视频。 */
+  var LETTERS = {
+    '李女士': {
+      kicker: '养老规划测评 · 反馈',
+      title: '老了以后，钱从哪来',
+      intro: '李姐，上次你做完测评，我回去又把结果看了一遍。你说得最多的一句话是"怕老了不够花"。其实测评已经给了答案：你不缺一笔钱，缺的是一笔每年都能到账的钱。',
+      blocks: [
+        { t:'p', x:'先说底子。52 岁，计划 55 岁退休，手上有 82 万。你选的生活方式是"舒享城市、品质均衡、周边短途、居家保姆"，按现在的价格，一年大概要十几万。这个数不小，但也不是遥不可及。' },
+        { t:'p', x:'真正让人睡不着的，不是总额不够，是不知道这笔钱能撑多少年。所以第一步，得先算清楚：社保那边，你每个月到底能领多少。' },
+        { t:'v', bvid:'BV1P3SkBSEVJ' },
+        { t:'h', x:'一、社保是底，不是品质' },
+        { t:'p', x:'算完你会发现，社保能保的是一日三餐，保不了"品质均衡、周边走走"。这个缺口不会自己消失，它只会随着年龄越来越大。' },
+        { t:'p', x:'还有一件事很多人不愿意想：万一没活到退休。缴了这么多年，钱去哪了？家里人能不能拿到？这条讲得很干净，先看完再往下聊。' },
+        { t:'v', bvid:'BV1TR4y1G749' },
+        { t:'h', x:'二、老了住在哪，现在就该想一想' },
+        { t:'p', x:'你选的是居家保姆。这条路可以，但我想让你先看看另一种可能——不是劝你改，是让你知道有哪些选择。' },
+        { t:'p', x:'有位 81 岁的阿姨，一辈子没结婚，自己花钱住进了养老社区。她怎么过的、钱花得值不值，视频里说得比我清楚。' },
+        { t:'v', bvid:'BV1cmZRYkEnz' },
+        { t:'p', x:'同样是想住得舒服，门槛差别很大。上海有些社区入住资格就要一百多万，也有的社区是月费制。看清楚再决定，比听别人说强。' },
+        { t:'v', bvid:'BV1N1421b7Th' }
+      ],
+      closing: '这些不急着定。下次见面，我把你的三种情形摆出来，一条一条算给你看——哪一种能让你睡得踏实，我们就往哪一种走。'
+    },
+
+    '老张': {
+      kicker: '养老规划测评 · 反馈',
+      title: '钱在手里，心才不慌',
+      intro: '张叔，测评结果我看了。你选的都是"简约""省钱"的选项，看得出来，你是把钱算得很细的人。有两点我想跟你掰扯掰扯。',
+      blocks: [
+        { t:'p', x:'你每月退休金 6000，手上有 26 万。按你现在的生活方式，日常开销是够的。但有一块，可能你没细算——生病这一块。' },
+        { t:'h', x:'一、六十岁往后，最怕的不是日常，是一场病' },
+        { t:'p', x:'社保能报多少、自费要多少，差别很大。很多人退休金够花，就是被一次住院打乱了节奏。' },
+        { t:'v', bvid:'BV1hK42117b6' },
+        { t:'h', x:'二、缴了一辈子，人走了钱怎么办' },
+        { t:'p', x:'还有个话题，很多人到这一步才想起来：缴了这么多年的养老金，万一自己没领几年就走了，家里人能不能拿到、能拿多少。这条讲得最清楚。' },
+        { t:'v', bvid:'BV1TR4y1G749' },
+        { t:'p', x:'你算得细，这是好事。但"细"要细在刀刃上——不是省下几十块，而是让这笔钱在任何情况下都不会断。' },
+        { t:'v', bvid:'BV1P3SkBSEVJ' }
+      ],
+      closing: '下次见面，我按你的账算三种情形，你看看哪种睡得踏实。不用急着买什么，先把账看明白。'
+    },
+
+    '陈立': {
+      kicker: '体检报告 · 逐项说明',
+      title: '报告上这几个箭头，一个一个说',
+      intro: '陈哥，报告收到了。先说结论：没有一项是现在就要出事的，但有三项值得认真对待。我把每一栏拆开讲，你对着看。',
+      blocks: [
+        { t:'h', x:'一、空腹血糖 6.3' },
+        { t:'p', x:'正常上限是 6.1，你是"空腹血糖受损"，也叫糖尿病前期。这个阶段是可逆的——不用吃药，靠吃和动。但它是个明确的信号，别当没看见。' },
+        { t:'v', bvid:'BV1j9p46hER6' },
+        { t:'h', x:'二、血脂：总胆固醇 6.2，甘油三酯 2.8' },
+        { t:'p', x:'两项都偏高。血脂不像血糖那样有感觉，它是慢慢堵血管的那种，等你感觉到的时候通常已经晚了。这一块和血糖是联动的，一起调整效果最好。' },
+        { t:'v', bvid:'BV1kj1jYKEVd' },
+        { t:'h', x:'三、中度脂肪肝' },
+        { t:'p', x:'脂肪肝是少数可以逆转的"病"，减重 5% 到 10% 就能看到明显改善。而且它和血糖、血脂是一根绳上的——脂肪肝下去了，那两项通常也跟着好。' },
+        { t:'v', bvid:'BV11a4y1Z7EB' },
+        { t:'h', x:'四、甲状腺结节，TI-RADS 3 类' },
+        { t:'p', x:'先说结论：3 类意味着"良性可能性大"，不是让你不管，是定期复查。这三类异常里，它反而是最不用焦虑的一项。别在网上搜，搜出来全是癌。' },
+        { t:'v', bvid:'BV1va41147dP' },
+        { t:'p', x:'顺带说一句，这次报告还有一项没提，就是你的体重指数。上面这三项，根子都在这儿。' }
+      ],
+      closing: '三个月后复查一次。如果血糖和血脂还没降下来，我们再聊别的办法。先把这三个月过好。'
+    }
+  };
 
   /* ───────── 状态 ───────── */
   var state = { view: 'admin', expanded: null, editing: null };
@@ -538,7 +645,8 @@ body[data-view="client"] .pitch{padding-top:26px}
 
   /* ───────── 匹配 ───────── */
   var VOCAB = ['独生子女','继承','房产','遗嘱','过户','公证','债务','企业家','信托','传承','守富','出资','产权','公序良俗','再婚','继母','重疾险','医疗险','百万医疗','理赔','拒赔','如实告知','保险理财','销售误导','保险','车险','全损','养老','家庭责任','储蓄','配置','避坑','法院','无效','法定继承','新规',
-    'AI','人工智能','体检','体检报告','健康管理','健康保险','医保','科技','诊断','医疗','健康','智能'];
+    'AI','人工智能','体检','体检报告','健康管理','健康保险','医保','科技','诊断','医疗','健康','智能',
+    '血糖','血脂','脂肪肝','甲状腺结节','胆固醇','甘油三酯'];
 
   function extractTags(text){
     var hit = [];
@@ -626,6 +734,16 @@ body[data-view="client"] .pitch{padding-top:26px}
         + '<button type="button" data-memo-cancel="' + esc(c.id) + '">取消</button></div>'
       : '<p class="show-desc">' + esc(c.profile || '还没有写画像。点下面「编辑画像」，写几句客户的具体情况，推荐会跟着重排。') + '</p>';
 
+    var letter = LETTERS[c.name];
+    var letterInfo = '';
+    if(letter){
+      var vcount = 0;
+      for(var li = 0; li < letter.blocks.length; li++) if(letter.blocks[li].t === 'v') vcount++;
+      letterInfo = '<div class="letter-row"><span class="letter-badge">短文</span>'
+        + '<span class="letter-name">《' + esc(letter.title) + '》</span>'
+        + '<span class="letter-meta">' + vcount + ' 段视频</span></div>';
+    }
+
     return '<details class="cust-card" data-card="' + esc(c.id) + '"' + (open ? ' open' : '') + '>'
       + '<summary class="cc-head">'
       + '<span class="cc-ava" aria-hidden="true">' + esc((c.name || '?').slice(0,1)) + '</span>'
@@ -634,6 +752,7 @@ body[data-view="client"] .pitch{padding-top:26px}
       + '</summary>'
       + '<div class="cc-body">'
       + profileBlock
+      + letterInfo
       + '<div class="memo-tags">' + tags.map(function(t){ return '<span>' + esc(t) + '</span>'; }).join('') + '</div>'
       + '<div class="cc-acts">'
       + '<button class="share-client" type="button" data-share-cust="' + esc(c.id) + '">'
@@ -828,10 +947,6 @@ body[data-view="client"] .pitch{padding-top:26px}
     var tags = (parts[1] || '').split(',').filter(Boolean);
     if(!tags.length) return;
 
-    var temp = { id:'__client__', name:name, tags:tags, profile:tags.join(' ') };
-    var picked = recommend(temp, 6).filter(function(x){ return x.v.use === 'forward'; }).slice(0, 5);
-    if(!picked.length) return;
-
     document.body.classList.add('client-mode');
     var box = $('clientView');
     box.hidden = false;
@@ -839,23 +954,64 @@ body[data-view="client"] .pitch{padding-top:26px}
     $('clientAva').textContent = (ADVISOR.name || '?').slice(0, 1);
     $('clientWho').textContent = ADVISOR.name;
     $('clientRole').textContent = ADVISOR.role;
-    $('clientGreet').textContent = name + '，您好';
-    $('clientNote').textContent = '上次聊到您在意的' + tags.slice(0, 3).join('、')
-      + '这些，我挑了几条讲得比较清楚的，有空可以看看。看完有什么想法，随时找我聊。';
 
-    $('clientList').innerHTML = picked.map(function(item){
-      var v = item.v;
-      return '<article class="client-item" data-ep="' + esc(v.bvid) + '">'
-        + '<h3>' + esc(v.title) + '</h3>'
-        + '<div class="stats"><span class="play">▶ ' + fmt(v.play) + '</span><span>' + esc(v.dur) + '</span><span>' + esc(v.date) + '</span><span>' + esc(v.author) + '</span></div>'
-        + '<p class="covers">这条讲的是：' + esc(v.covers) + '</p>'
-        + '<button class="btn solid" type="button" data-play="' + esc(v.bvid) + '">播放</button>'
-        + '</article>';
-    }).join('');
+    var letter = LETTERS[name];
+    if(letter){
+      // 有短文：正文 + 段落里配视频
+      $('clientGreet').hidden = true;
+      $('clientNote').hidden = true;
+      $('clientGreet').textContent = '';
+      $('clientNote').textContent = '';
+      $('clientList').innerHTML = renderLetter(letter);
+    } else {
+      var temp = { id:'__client__', name:name, tags:tags, profile:tags.join(' ') };
+      var picked = recommend(temp, 6).filter(function(x){ return x.v.use === 'forward'; }).slice(0, 5);
+      if(!picked.length) return;
+      $('clientGreet').hidden = false;
+      $('clientNote').hidden = false;
+      $('clientGreet').textContent = name + '，您好';
+      $('clientNote').textContent = '上次聊到您在意的' + tags.slice(0, 3).join('、')
+        + '这些，我挑了几条讲得比较清楚的，有空可以看看。看完有什么想法，随时找我聊。';
+      $('clientList').innerHTML = picked.map(function(item){
+        var v = item.v;
+        return '<article class="client-item" data-ep="' + esc(v.bvid) + '">'
+          + '<h3>' + esc(v.title) + '</h3>'
+          + '<div class="stats"><span class="play">▶ ' + fmt(v.play) + '</span><span>' + esc(v.dur) + '</span><span>' + esc(v.date) + '</span><span>' + esc(v.author) + '</span></div>'
+          + '<p class="covers">这条讲的是：' + esc(v.covers) + '</p>'
+          + '<button class="btn solid" type="button" data-play="' + esc(v.bvid) + '">播放</button>'
+          + '</article>';
+      }).join('');
+    }
 
     $('signName').textContent = ADVISOR.name;
     $('signTel').textContent = ADVISOR.tel;
     window.scrollTo(0, 0);
+  }
+
+  function videoCard(bvid){
+    var v = null;
+    for(var i = 0; i < VIDEOS.length; i++){ if(VIDEOS[i].bvid === bvid){ v = VIDEOS[i]; break; } }
+    if(!v) return '';
+    return '<div class="lt-video" data-ep="' + esc(bvid) + '">'
+      + '<div class="lt-vlabel">配一段视频</div>'
+      + '<h3 class="lt-vtitle">' + esc(v.title) + '</h3>'
+      + '<div class="stats"><span class="play">▶ ' + fmt(v.play) + '</span><span>' + esc(v.dur) + '</span><span>' + esc(v.author) + '</span></div>'
+      + '<button class="btn solid" type="button" data-play="' + esc(v.bvid) + '">看这段</button>'
+      + '</div>';
+  }
+
+  function renderLetter(letter){
+    var out = '<p class="lt-kicker">' + esc(letter.kicker) + '</p>'
+      + '<h1 class="lt-title">' + esc(letter.title) + '</h1>'
+      + '<p class="lt-intro">' + esc(letter.intro) + '</p>';
+    for(var i = 0; i < letter.blocks.length; i++){
+      var b = letter.blocks[i];
+      if(b.t === 'h') out += '<h2 class="lt-h">' + esc(b.x) + '</h2>';
+      else if(b.t === 'v') out += videoCard(b.bvid);
+      else out += '<p class="lt-p">' + esc(b.x) + '</p>';
+    }
+    out += '<p class="lt-close">' + esc(letter.closing) + '</p>';
+    return out;
   }
 
   function exitClient(){
