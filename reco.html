@@ -121,6 +121,8 @@ body{
 .cc-acts .memo-edit{margin-left:0;justify-self:start;min-height:28px}
 .cc-body .memo-tags{margin-top:10px}
 .cc-body .reco{margin-top:6px}
+.no-match{margin:12px 0 2px;padding:12px 13px;border-radius:10px;background:var(--gold-soft);border:1px solid #EEE2C8;font-size:12.8px;color:#7A5F22;line-height:1.7}
+:root[data-theme="dark"] .no-match{color:var(--gold);border-color:#3A3220}
 .add-cust{width:100%;padding:13px;border:1px dashed var(--rule-strong);background:transparent;border-radius:12px;color:var(--muted);font:600 13px/1 var(--sans);cursor:pointer}
 .add-cust:hover{border-color:var(--accent);color:var(--accent)}
 
@@ -245,20 +247,6 @@ body.client-mode .ai-badge{display:none}
 
 .foot{margin-top:30px;padding-top:16px;border-top:1px solid var(--rule);font-size:12px;color:var(--muted);line-height:1.75}
 .foot b{color:var(--ink)}
-/* 转发引导层 */
-.sg{position:fixed;inset:0;z-index:55;display:none}
-.sg.open{display:block}
-.sg-scrim{position:absolute;inset:0;background:rgba(15,12,10,.58)}
-.sg-tip{position:absolute;top:calc(env(safe-area-inset-top, 0px) + 12px);right:16px;display:flex;align-items:center;gap:7px;color:#fff;font-size:13px;font-weight:600;background:rgba(0,0,0,.35);padding:7px 12px;border-radius:99px;animation:sg-bob 1.5s ease-in-out infinite}
-.sg-arrow{font-size:19px;line-height:1;transform:translateY(-1px)}
-@keyframes sg-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.sg-card{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);width:min(348px,88vw);background:var(--paper);border-radius:16px;padding:20px 20px 18px;box-shadow:0 24px 64px -20px rgba(0,0,0,.65)}
-.sg-card h3{font-family:var(--serif);font-size:18px;margin:0 0 9px;letter-spacing:.01em}
-.sg-card p{font-size:13.5px;color:var(--muted);line-height:1.85;margin:0 0 16px}
-.sg-card b{color:var(--ink);font-weight:650}
-.sg-card button{width:100%;padding:12px;border:0;border-radius:10px;background:var(--accent);color:#fff;font:600 14px/1 var(--sans);cursor:pointer}
-@media (prefers-reduced-motion:reduce){ .sg-tip{animation:none} }
-
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--paper);font-size:13px;padding:9px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:.2s;z-index:60}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
@@ -373,17 +361,6 @@ body[data-view="client"] .pitch{padding-top:26px}
   </div>
 </div>
 
-<!-- 转发引导：微信不允许网页主动唤起转发面板，这里指路 -->
-<div class="sg" id="shareGuide" aria-hidden="true">
-  <div class="sg-scrim" data-sg-close></div>
-  <div class="sg-tip" aria-hidden="true"><span>从这里转发</span><span class="sg-arrow">↗</span></div>
-  <div class="sg-card" role="dialog" aria-modal="true" aria-labelledby="sgTitle">
-    <h3 id="sgTitle">链接已经复制好了</h3>
-    <p>微信不允许网页直接弹出转发窗口。点右上角的 <b>···</b> 选「转发给朋友」，或者直接在聊天框里<b>粘贴</b>这条链接。</p>
-    <button type="button" data-sg-close>知道了</button>
-  </div>
-</div>
-
 <div class="toast" id="toast"></div>
 
 <script>
@@ -425,7 +402,21 @@ body[data-view="client"] .pitch{padding-top:26px}
     { bvid:'BV1M24y1P7Bu', title:'保险避坑指南：千万不要碰这三种保险！', author:'全嘻嘻', play:599867, like:13811, dur:'27:29', date:'2023-06-02',
       tags:['保险','配置','避坑'], use:'internal', covers:'讲保险配置的常见坑' },
     { bvid:'BV1fqhB6JEwF', title:'小米 SU7 磕底盘电池，全损 33.5 万案例', author:'阿泽讲全损', play:525065, like:8414, dur:'3:51', date:'2026-09-21',
-      tags:['车险','理赔','全损'], use:'forward', covers:'拆解车险理赔谈判' }
+      tags:['车险','理赔','全损'], use:'forward', covers:'拆解车险理赔谈判' },
+
+    /* AI × 健康 / 体检 / 保险 */
+    { bvid:'BV1fcCNYfEJ8', title:'【半佛】AI好不好，医保说了算', author:'硬核的半佛仙人', play:1293515, like:14690, dur:'7:24', date:'2024-12-25',
+      tags:['AI','人工智能','医保','健康保险','保险','科技'], use:'internal', covers:'讲 AI 落地医疗时医保和健康险怎么算账' },
+    { bvid:'BV18CSkBoEs1', title:'全网独家！运动学博士Bruce连线大胃袋良子解读体检报告', author:'北美运动学博士Bruce_PhD', play:7427156, like:299510, dur:'24:49', date:'2025-12-01',
+      tags:['AI','体检','体检报告','健康','健康管理'], use:'forward', covers:'真人连线逐项解读体检报告，讲清指标背后的含义' },
+    { bvid:'BV1weN16LECu', title:'麻省总院病例有多难？我们找了4位博士和AI一起挑战', author:'咸鱼堡的医药海滩', play:1460285, like:28157, dur:'16:38', date:'2026-07-14',
+      tags:['AI','人工智能','诊断','医疗','健康'], use:'forward', covers:'看 AI 在疑难病例诊断里能做到什么程度' },
+    { bvid:'BV1aW1CBRE4R', title:'关于用AI把150万医疗账单砍价到20万这件事', author:'波士顿圆脸', play:1431650, like:74482, dur:'12:39', date:'2025-11-04',
+      tags:['AI','医疗','医疗费用','健康保险','科技'], use:'internal', covers:'讲 AI 怎么介入医疗费用与账单争议' },
+    { bvid:'BV1MbcNepEmS', title:'AI拒赔，赶超军费，私有化医疗如何催生"美服男枪"', author:'星辰趣味屋', play:1185264, like:51143, dur:'21:43', date:'2025-01-12',
+      tags:['AI','拒赔','保险','理赔','医疗','健康保险'], use:'internal', covers:'讲 AI 参与核保理赔之后，拒赔是怎么发生的' },
+    { bvid:'BV1svSnB9EGx', title:'一位男性向AI咨询了医疗建议，他的大脑是这样精神错乱的', author:'Chubbyemu', play:982594, like:59570, dur:'15:27', date:'2025-11-29',
+      tags:['AI','人工智能','健康','医疗','健康管理'], use:'internal', covers:'讲用 AI 自我诊断的健康风险与边界' }
   ];
 
   /* ───────── 代理人信息 · 改这里 ───────── */
@@ -506,7 +497,8 @@ body[data-view="client"] .pitch{padding-top:26px}
   }
 
   /* ───────── 匹配 ───────── */
-  var VOCAB = ['独生子女','继承','房产','遗嘱','过户','公证','债务','企业家','信托','传承','守富','出资','产权','公序良俗','再婚','继母','重疾险','医疗险','百万医疗','理赔','拒赔','如实告知','保险理财','销售误导','保险','车险','全损','养老','家庭责任','储蓄','配置','避坑','法院','无效','法定继承','新规'];
+  var VOCAB = ['独生子女','继承','房产','遗嘱','过户','公证','债务','企业家','信托','传承','守富','出资','产权','公序良俗','再婚','继母','重疾险','医疗险','百万医疗','理赔','拒赔','如实告知','保险理财','销售误导','保险','车险','全损','养老','家庭责任','储蓄','配置','避坑','法院','无效','法定继承','新规',
+    'AI','人工智能','体检','体检报告','健康管理','健康保险','医保','科技','诊断','医疗','健康','智能'];
 
   function extractTags(text){
     var hit = [];
@@ -514,28 +506,52 @@ body[data-view="client"] .pitch{padding-top:26px}
     return hit;
   }
 
-  function score(customer, video){
-    var text = (customer.profile || '') + ' ' + (customer.tags || []).join(' ');
-    var s = 0, matched = [];
-    for(var i=0;i<video.tags.length;i++){
-      var t = video.tags[i];
-      if(text.indexOf(t) >= 0){
-        s += text.indexOf(t) >= 0 && (customer.tags||[]).indexOf(t) >= 0 ? 4 : 2;
-        matched.push(t);
-      }
-    }
-    return { s: s, matched: matched };
+  /* 两字组：捕捉没进词表的组合，比如「AI体检」「健康险」。
+     通用词不算相关性，否则「体检」会把所有健康内容都拉进来。 */
+  var STOP = {
+    '客户':1,'关注':1,'担心':1,'比较':1,'可以':1,'需要':1,'自己':1,'孩子':1,'父母':1,
+    '家庭':1,'问题':1,'情况':1,'一些':1,'这个':1,'那个':1,'已经':1,'因为':1,'所以':1,
+    '觉得':1,'想要':1,'现在':1,'就是':1,'还是':1,'如果':1,'但是':1,'其实':1,'可能':1,'应该':1,
+    '一个':1,'什么':1,'时候':1,'我们':1,'他们':1,'知道':1,'没有':1,'不要':1,'不是':1,'这些':1
+  };
+  function grams(text){
+    var clean = String(text || '').replace(/[^一-龥A-Za-z0-9]/g, '');
+    var set = {};
+    for(var i = 0; i < clean.length - 1; i++) set[clean.slice(i, i + 2)] = 1;
+    return set;
   }
 
-  function recommend(customer){
+  var MIN_SCORE = 4;
+
+  function score(customer, video){
+    var ctext = (customer.profile || '') + ' ' + (customer.tags || []).join(' ');
+    var vtext = video.title + ' ' + (video.tags || []).join(' ') + ' ' + (video.covers || '');
+    var s = 0, matched = [];
+    // 1) 关注标签精确命中
+    for(var i = 0; i < video.tags.length; i++){
+      var t = video.tags[i];
+      if(ctext.indexOf(t) >= 0){
+        s += (customer.tags || []).indexOf(t) >= 0 ? 4 : 2;
+        if(matched.indexOf(t) < 0) matched.push(t);
+      }
+    }
+    // 2) 两字组重合
+    var cg = grams(ctext), vg = grams(vtext), k;
+    for(k in cg){
+      if(STOP[k]) continue;
+      if(vg[k]){ s += 1.2; if(matched.indexOf(k) < 0) matched.push(k); }
+    }
+    return { s: Math.round(s * 10) / 10, matched: matched };
+  }
+
+  /* 取不满不补：够格的才出，凑不够就少出，绝不用热门内容填坑 */
+  function recommend(customer, limit){
     var list = VIDEOS.map(function(v){
       var r = score(customer, v);
       return { v: v, s: r.s, matched: r.matched };
     });
-    list.sort(function(a,b){ return b.s - a.s || b.v.play - a.v.play; });
-    var picked = list.filter(function(x){ return x.s > 0; }).slice(0, 4);
-    if(picked.length < 3) picked = list.slice(0, 3);
-    return picked;
+    list.sort(function(a, b){ return b.s - a.s || b.v.play - a.v.play; });
+    return list.filter(function(x){ return x.s >= MIN_SCORE; }).slice(0, limit || 4);
   }
 
   /* ───────── 渲染 ───────── */
@@ -584,7 +600,10 @@ body[data-view="client"] .pitch{padding-top:26px}
       + '<span>转发给客户</span><small>生成专属链接，客户点开只看得到为她挑的内容</small></button>'
       + '<button class="memo-edit" type="button" data-edit="' + esc(c.id) + '">编辑画像</button>'
       + '</div>'
-      + '<ul class="reco">' + picked.map(function(it){ return epItem(c, it); }).join('') + '</ul>'
+      + (picked.length
+          ? '<ul class="reco">' + picked.map(function(it){ return epItem(c, it); }).join('') + '</ul>'
+          : '<p class="no-match">没有找到和「' + esc(tags.slice(0, 3).join('、') || '这段画像') + '」直接相关的内容。素材池现在 ' + VIDEOS.length
+            + ' 条，覆盖继承、保险基础，以及 AI 体检和 AI 健康险。补素材后再匹配，比硬凑几条热门更靠谱。</p>')
       + '</div></details>';
   }
 
@@ -636,7 +655,6 @@ body[data-view="client"] .pitch{padding-top:26px}
 
     if(t.closest && t.closest('#addCust')){ openSheet(); return; }
     if(t.closest && t.closest('[data-close]')){ closeSheet(); return; }
-    if(t.closest && t.closest('[data-sg-close]')){ closeShareGuide(); return; }
 
     var editBtn = t.closest && t.closest('[data-edit]');
     if(editBtn){ state.editing = editBtn.getAttribute('data-edit'); renderAll(); return; }
@@ -691,18 +709,7 @@ body[data-view="client"] .pitch{padding-top:26px}
     var c = CUSTOMERS.filter(function(x){ return x.id === id; })[0];
     if(!c) return;
     copyText(clientLink(c));
-    openShareGuide();
-  }
-
-  function openShareGuide(){
-    var g = $('shareGuide');
-    g.classList.add('open');
-    g.setAttribute('aria-hidden', 'false');
-  }
-  function closeShareGuide(){
-    var g = $('shareGuide');
-    g.classList.remove('open');
-    g.setAttribute('aria-hidden', 'true');
+    toast('链接已复制，去聊天框粘贴发给' + (c.name || '客户'));
   }
 
   /* ───────── 添加客户 ───────── */
@@ -782,7 +789,7 @@ body[data-view="client"] .pitch{padding-top:26px}
     if(!tags.length) return;
 
     var temp = { id:'__client__', name:name, tags:tags, profile:tags.join(' ') };
-    var picked = recommend(temp).filter(function(x){ return x.v.use === 'forward'; }).slice(0, 5);
+    var picked = recommend(temp, 6).filter(function(x){ return x.v.use === 'forward'; }).slice(0, 5);
     if(!picked.length) return;
 
     document.body.classList.add('client-mode');
