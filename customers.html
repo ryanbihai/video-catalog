@@ -8,21 +8,12 @@
 <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-serif-sc/5.3.1/files/600.css">
 <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-serif-sc/5.3.1/files/700.css">
 <style>
-/* 设计令牌：沿用每日财富播报的纸张感——暖白纸底、墨色正文、朱红作强调、金色作辅助 */
 :root{
-  --paper:#FBF7F3;
-  --surface:#FFFFFF;
-  --surface-2:#FDFAF7;
-  --ink:#2A2522;
-  --muted:#7A6F68;
-  --rule:#EBE2DA;
-  --rule-strong:#D8CCC1;
-  --accent:#C8102E;
-  --accent-soft:#FAEAEC;
-  --gold:#B89850;
-  --gold-soft:#F9F2E4;
-  --ok:#2F6B4F;
-  --ok-soft:#E7F1EC;
+  --paper:#FBF7F3;--surface:#FFFFFF;--surface-2:#FDFAF7;
+  --ink:#2A2522;--muted:#7A6F68;--rule:#EBE2DA;--rule-strong:#D8CCC1;
+  --accent:#C8102E;--accent-soft:#FAEAEC;--gold:#B89850;--gold-soft:#F9F2E4;
+  --ok:#2F6B4F;--ok-soft:#E7F1EC;
+  --note:#5C5350;--note-line:#D6CCC4;--note-soft:#F6F1EC;
   --shadow:0 1px 2px rgba(42,30,24,.05),0 10px 28px -18px rgba(42,30,24,.35);
   --serif:"Noto Serif SC","Songti SC","SimSun",serif;
   --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
@@ -35,6 +26,7 @@
     --ink:#F1EAE5;--muted:#9C8F87;--rule:#2E2724;--rule-strong:#423833;
     --accent:#F0606E;--accent-soft:#3A1D20;--gold:#D8B877;--gold-soft:#2B2416;
     --ok:#7FC9A5;--ok-soft:#17301F;
+    --note:#9C8F87;--note-line:#3A312C;--note-soft:#221D1A;
     color-scheme:dark;
   }
 }
@@ -43,311 +35,637 @@
   --ink:#F1EAE5;--muted:#9C8F87;--rule:#2E2724;--rule-strong:#423833;
   --accent:#F0606E;--accent-soft:#3A1D20;--gold:#D8B877;--gold-soft:#2B2416;
   --ok:#7FC9A5;--ok-soft:#17301F;
+  --note:#9C8F87;--note-line:#3A312C;--note-soft:#221D1A;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 body{
   margin:0;background:var(--paper);color:var(--ink);
-  font-family:var(--sans);font-size:15px;line-height:1.65;
-  -webkit-font-smoothing:antialiased;
+  font-family:var(--sans);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  padding-bottom:max(48px, env(safe-area-inset-bottom, 0px));
+  overflow-x:hidden;
+}
+.wrap{
+  max-width:700px;margin:0 auto;padding-bottom:20px;
   padding-left:max(16px, env(safe-area-inset-left, 0px));
   padding-right:max(16px, env(safe-area-inset-right, 0px));
-  padding-bottom:max(48px, env(safe-area-inset-bottom, 0px));
 }
-.wrap{max-width:700px;margin:0 auto;padding-block:26px 0}
 
-.top{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:2px solid var(--ink)}
-.mark{
-  width:40px;height:40px;border-radius:10px;background:var(--accent);color:#fff;
-  display:grid;place-items:center;font-family:var(--serif);font-size:21px;font-weight:700;
-  box-shadow:var(--shadow);
+/* 顶栏 */
+.bar{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid var(--rule);
+  padding-top:env(safe-area-inset-top, 0px);
 }
-.top h1{font-family:var(--serif);font-size:21px;margin:0;letter-spacing:.02em}
-.top p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
-.badge{margin-left:auto;font-size:11.5px;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:3px 10px;white-space:nowrap}
-
-.lead{margin:18px 0 0;font-size:13px;color:var(--muted);line-height:1.7}
-.lead strong{color:var(--ink);font-weight:600}
-
-.section{margin-top:30px}
-.sec-rule{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.sec-rule .n{font-family:var(--serif);font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.08em}
-.sec-rule .line{flex:1;height:1px;background:var(--rule-strong)}
-.sec-rule .lbl{font-size:11.5px;color:var(--muted);letter-spacing:.1em}
-
-.cust{
-  background:var(--surface);border:1px solid var(--rule);border-radius:16px;
-  box-shadow:var(--shadow);overflow:hidden;
+.bar-inner{
+  max-width:700px;margin:0 auto;
+  padding:10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+  display:flex;align-items:center;gap:12px;
 }
-.cust-head{display:flex;gap:14px;padding:18px 18px 15px;border-bottom:1px solid var(--rule)}
-.avatar{
-  width:54px;height:54px;flex:none;border-radius:50%;
-  background:radial-gradient(circle at 32% 28%, var(--gold-soft), var(--paper));
-  border:1px solid var(--gold);color:var(--gold);
-  display:grid;place-items:center;font-family:var(--serif);font-size:23px;font-weight:700;
-}
-.cust-info{min-width:0}
-.cust-info h2{font-family:var(--serif);font-size:19px;margin:0 0 2px;letter-spacing:.01em}
-.cust-info h2 small{font-family:var(--sans);font-size:12.5px;font-weight:400;color:var(--muted);margin-left:8px;letter-spacing:0}
-.profile{margin:6px 0 9px;font-size:13.5px;color:var(--muted);line-height:1.68}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{font-size:11.5px;padding:2px 9px;border-radius:99px;background:var(--gold-soft);color:#8A6D2E;border:1px solid #EEE2C8}
-:root[data-theme="dark"] .tags span, :root:not([data-theme="light"]) .tags span{color:var(--gold);border-color:#3A3220}
+.brand{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.mark{width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;color:#fff;font-family:var(--serif);font-size:14px;font-weight:700;background:linear-gradient(148deg,var(--accent) 0%,#A80020 100%);box-shadow:0 4px 12px -8px rgba(168,0,32,.45)}
+.ai-badge{font-size:10.5px;letter-spacing:.06em;padding:3px 8px;border-radius:999px;border:1px solid var(--rule-strong);color:var(--muted);background:var(--surface-2);white-space:nowrap;flex:none}
+.seg{display:flex;padding:2px;border-radius:9px;background:var(--surface-2);border:1px solid var(--rule);flex:none}
+.seg button{appearance:none;border:0;background:transparent;color:var(--muted);font:600 11.5px/1 var(--sans);padding:7px 10px;border-radius:7px;cursor:pointer;white-space:nowrap;transition:background .18s,color .18s}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 
-.recos{padding:6px 8px 8px}
-.reco{padding:13px 10px 14px;border-bottom:1px dashed var(--rule)}
-.reco:last-child{border-bottom:0}
-.reco h3{
-  font-size:14.5px;line-height:1.45;margin:0 0 7px;font-weight:650;letter-spacing:-.005em;
-  text-wrap:balance;
-}
-.reco h3 a{color:var(--ink);text-decoration:none}
-.reco h3 a:hover{color:var(--accent)}
+/* 控制台 */
+.panel{margin:18px 0 0}
+.panel-head{width:100%;display:flex;align-items:center;gap:9px;padding:10px 13px;border-radius:11px;cursor:pointer;text-align:left;border:1px dashed var(--note-line);background:var(--note-soft);color:var(--note);font:600 11.5px/1.2 var(--sans)}
+.pdot{width:6px;height:6px;border-radius:50%;background:var(--note);opacity:.55;flex:none}
+.plabel{letter-spacing:.1em;flex:none}
+.pnow{margin-left:auto;min-width:0;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pchev{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .22s}
+.panel-head[aria-expanded="true"] .pchev{transform:rotate(180deg)}
+.panel-body{margin-top:9px;padding:12px 13px 14px;border-radius:12px;border:1px dashed var(--note-line);background:var(--surface-2)}
+
+.custbar{display:flex;gap:8px;overflow-x:auto;padding:0 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.custbar::-webkit-scrollbar{display:none}
+.chip{appearance:none;cursor:pointer;text-align:left;border:1px solid var(--rule-strong);background:var(--surface);border-radius:12px;padding:8px 13px;color:var(--ink);display:flex;align-items:center;gap:9px;flex:none;transition:border-color .18s,background .18s}
+.chip .ini{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-size:13px;font-weight:700;background:var(--accent-soft);color:var(--accent)}
+.chip .nm{font-size:13.5px;line-height:1.2;font-weight:600;white-space:nowrap}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--surface);box-shadow:0 0 0 1px var(--ink) inset}
+.chip.add{border-style:dashed;color:var(--muted);font-size:13px;padding:8px 14px}
+
+.show-hero{display:flex;gap:14px;align-items:center;padding:16px 0 12px}
+.cover{width:56px;height:56px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:23px;font-weight:700;color:var(--gold);background:radial-gradient(circle at 32% 28%, var(--gold-soft), var(--paper));border:1px solid var(--gold)}
+.show-info{min-width:0}
+.show-info h1{font-family:var(--serif);font-size:22px;font-weight:700;margin:0 0 3px;letter-spacing:.01em}
+.show-sub{font-size:12px;color:var(--muted)}
+.memo-edit{margin-left:auto;align-self:flex-start;flex:none;min-height:30px;padding:0 11px;border-radius:99px;cursor:pointer;border:1px solid var(--rule-strong);background:var(--surface);color:var(--muted);font:600 11.5px/1 var(--sans)}
+.memo-edit:hover{color:var(--accent);border-color:var(--accent)}
+
+.show-desc{font-size:13px;line-height:1.85;color:var(--muted);margin:0;padding:12px 14px;background:var(--surface);border:1px solid var(--rule);border-radius:12px}
+.memo-box{margin:8px 0 4px}
+.memo-label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.memo-box textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-size:13.5px;line-height:1.7;color:var(--ink);background:var(--surface);border:1px solid var(--rule-strong);border-radius:10px;padding:10px 12px;outline:none}
+.memo-box textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.memo-actions{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.memo-actions button{appearance:none;cursor:pointer;font:600 12.5px/1 var(--sans);padding:9px 14px;border-radius:9px;border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink)}
+.memo-actions .primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.memo-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.memo-tags span{font-size:11.5px;padding:2px 9px;border-radius:99px;background:var(--gold-soft);color:#8A6D2E;border:1px solid #EEE2C8}
+:root[data-theme="dark"] .memo-tags span{color:var(--gold);border-color:#3A3220}
+
+/* 主视觉 */
+.pitch{padding:22px 0 4px}
+.pitch-brand{font-size:10.5px;letter-spacing:.16em;color:var(--muted);font-weight:600;margin-bottom:8px;font-family:var(--mono)}
+.pitch-h{font-family:var(--serif);font-size:27px;line-height:1.3;margin:0;letter-spacing:.01em}
+.pitch-h em{font-style:normal;color:var(--accent)}
+
+.ep-head-bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 0 9px;border-bottom:1px solid var(--rule-strong);margin-top:14px}
+.ep-head-bar h2{font-family:var(--serif);font-size:16px;font-weight:700;margin:0;letter-spacing:.04em}
+.ep-head-bar span{font-size:11px;color:var(--muted)}
+.reco-desc{font-size:12px;color:var(--muted);padding:9px 0 2px;line-height:1.6}
+
+.reco{list-style:none;margin:0;padding:0}
+.ep{padding:14px 0;border-bottom:1px solid var(--rule)}
+.ep:last-child{border-bottom:0}
+.ep h3{font-size:14.8px;line-height:1.45;margin:0 0 7px;font-weight:650;text-wrap:balance}
+.ep h3 button{appearance:none;border:0;background:transparent;padding:0;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.ep h3 button:hover{color:var(--accent)}
 .stats{display:flex;flex-wrap:wrap;gap:9px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}
 .stats .play{color:var(--accent);font-weight:700}
-.why{
-  margin:0 0 9px;padding:8px 11px;border-radius:8px;
-  background:var(--surface-2);border-left:3px solid var(--gold);
-  font-size:12.8px;color:#5E554F;line-height:1.6;
-}
+.why{margin:0 0 9px;padding:8px 11px;border-radius:8px;background:var(--surface-2);border-left:3px solid var(--gold);font-size:12.8px;color:#5E554F;line-height:1.6}
 :root[data-theme="dark"] .why{color:var(--muted)}
 .why b{color:var(--ink);font-weight:600}
 .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.btn{
-  display:inline-flex;align-items:center;min-height:31px;padding:0 12px;border-radius:8px;
-  border:1px solid var(--rule-strong);background:transparent;color:var(--ink);
-  font-family:inherit;font-size:12.5px;font-weight:600;text-decoration:none;cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-}
+.btn{display:inline-flex;align-items:center;min-height:31px;padding:0 12px;border-radius:8px;border:1px solid var(--rule-strong);background:transparent;color:var(--ink);font:600 12.5px/1 var(--sans);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .btn.solid{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.red{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn:active{transform:translateY(1px)}
-.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.flag{font-size:11px;padding:2px 7px;border-radius:4px;font-weight:600;letter-spacing:.03em}
+.flag{font-size:11px;padding:2px 7px;border-radius:4px;font-weight:600}
 .flag.ok{background:var(--ok-soft);color:var(--ok)}
 .flag.care{background:var(--accent-soft);color:var(--accent)}
 
-.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--rule);font-size:12px;color:var(--muted);line-height:1.75}
-.foot b{color:var(--ink)}
+/* 播放器 */
+.player{margin-top:11px;border-radius:12px;overflow:hidden;border:1px solid var(--rule);background:#000}
+.player .ratio{position:relative;width:100%;padding-top:56.25%}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player-bar{display:flex;gap:8px;align-items:center;padding:7px 10px;background:var(--surface);border-top:1px solid var(--rule);font-size:11.5px;color:var(--muted)}
+.player-bar a{color:var(--muted)}
 
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--paper);font-size:13px;padding:9px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:.2s;z-index:9}
+/* 添加客户 */
+.sheet{position:fixed;inset:0;z-index:40;display:none}
+.sheet.open{display:block}
+.sheet .scrim{position:absolute;inset:0;background:rgba(20,15,12,.42)}
+.sheet .card{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--paper);border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -18px 48px -20px rgba(0,0,0,.4)}
+@media (min-width:720px){
+  .sheet .card{left:50%;right:auto;bottom:50%;transform:translate(-50%,50%);width:440px;border-radius:18px;max-height:84vh}
+}
+.sheet h3{font-family:var(--serif);font-size:18px;margin:0 0 12px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:5px;letter-spacing:.04em}
+.field input,.field textarea{width:100%;font-family:inherit;font-size:13.5px;color:var(--ink);background:var(--surface);border:1px solid var(--rule-strong);border-radius:9px;padding:9px 11px;outline:none}
+.field textarea{min-height:78px;resize:vertical;line-height:1.65}
+.field input:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.sheet-acts{display:flex;gap:8px;margin-top:6px}
+.sheet-acts button{flex:1;appearance:none;cursor:pointer;font:600 13px/1 var(--sans);padding:11px 14px;border-radius:10px;border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink)}
+.sheet-acts .primary{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.foot{margin-top:30px;padding-top:16px;border-top:1px solid var(--rule);font-size:12px;color:var(--muted);line-height:1.75}
+.foot b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--paper);font-size:13px;padding:9px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:.2s;z-index:60}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+/* 客户视角：隐藏控制台与内部信息 */
+body[data-view="client"] .panel{display:none}
+body[data-view="client"] .why,
+body[data-view="client"] .flag.care,
+body[data-view="client"] .acts .btn:not(.solid){display:none}
+body[data-view="client"] .pitch{padding-top:26px}
+
 @media (max-width:400px){
-  .top h1{font-size:19px}
-  .badge{display:none}
-  .cust-head{padding:15px 14px 13px}
-  .avatar{width:46px;height:46px;font-size:20px}
-  .recos{padding:4px 2px 4px}
+  .pitch-h{font-size:23px}
+  .ai-badge{display:none}
+  .show-info h1{font-size:19px}
 }
-@media (prefers-reduced-motion:reduce){ .toast{transition:none} .btn:active{transform:none} }
+@media (prefers-reduced-motion:reduce){ .toast{transition:none} }
 </style>
 </head>
-<body>
+<body data-view="admin">
+
+<header class="bar">
+  <div class="bar-inner">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">荐</span>
+      <span class="ai-badge">按画像匹配</span>
+    </div>
+    <div class="seg" role="group" aria-label="视角切换">
+      <button id="vAdmin" aria-pressed="true">代理人</button>
+      <button id="vClient" aria-pressed="false">客户</button>
+    </div>
+  </div>
+</header>
+
 <div class="wrap">
 
-  <div class="top">
-    <span class="mark" aria-hidden="true">荐</span>
-    <div>
-      <h1>客户推荐单</h1>
-      <p>按画像选片 · 素材来自 B 站</p>
+  <section class="panel">
+    <button class="panel-head" id="panelToggle" aria-expanded="false" aria-controls="panelBody">
+      <span class="pdot" aria-hidden="true"></span>
+      <span class="plabel">代理人控制台</span>
+      <span class="pnow" id="panelNow">—</span>
+      <svg class="pchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
+    </button>
+    <div class="panel-body" id="panelBody" hidden>
+      <div class="custbar" id="custChips"></div>
+
+      <div class="show-hero">
+        <div class="cover" id="showCover">陈</div>
+        <div class="show-info">
+          <h1 id="showName">陈淑芬</h1>
+          <div class="show-sub" id="showSub">62 岁 · 退休教师</div>
+        </div>
+        <button class="memo-edit" id="memoEdit" type="button">编辑备忘</button>
+      </div>
+
+      <div class="memo">
+        <p class="show-desc" id="profile"></p>
+        <div class="memo-box" id="memoBox" hidden>
+          <label class="memo-label" for="memoInput">客户备忘 · 想到什么写什么，改完立刻按这段重新匹配</label>
+          <textarea id="memoInput" rows="4" placeholder="比如：62 岁退休教师，独生女在外地，一套房加百来万存款，最担心孩子拿不全、也怕被骗"></textarea>
+          <div class="memo-actions">
+            <button class="primary" id="memoSave" type="button">保存并重新匹配</button>
+            <button id="memoCancel" type="button">取消</button>
+          </div>
+        </div>
+        <div class="memo-tags" id="memoTags"></div>
+      </div>
     </div>
-    <span class="badge">虚拟客户 · 演示</span>
+  </section>
+
+  <div class="pitch">
+    <div class="pitch-brand">客户推荐单</div>
+    <h1 class="pitch-h"><em>按画像</em>，把视频送对人</h1>
   </div>
 
-  <p class="lead">四个虚拟客户，各自下面挂的是<strong>按他们的处境挑出来的短视频</strong>。每条都写了推荐理由——为什么这一条适合这个人。素材是上一轮从 B 站按播放量抓的，内容是真实存在的。</p>
-
-  <!-- ═══ 01 陈淑芬 ═══ -->
-  <section class="section">
-    <div class="sec-rule"><span class="n">01</span><span class="line"></span><span class="lbl">独生子女继承</span></div>
-    <div class="cust">
-      <div class="cust-head">
-        <span class="avatar" aria-hidden="true">陈</span>
-        <div class="cust-info">
-          <h2>陈淑芬<small>62 岁 · 退休教师</small></h2>
-          <p class="profile">老伴去世三年，名下一套房、存款约 120 万。独生女已婚，在外地生活。她反复问的一句话是："我这房子，将来我闺女能不能顺顺利利拿到？"</p>
-          <div class="tags"><span>独生子女继承</span><span>房产过户</span><span>遗产税焦虑</span></div>
-        </div>
-      </div>
-      <div class="recos">
-
-        <article class="reco">
-          <h3><a href="https://www.bilibili.com/video/BV13S4y1W7GE" target="_blank" rel="noopener">独生子女可能无法继承父母房产了，"继承权"新规来了</a></h3>
-          <div class="stats"><span class="play">▶ 52.5 万</span><span>赞 5715</span><span>6:41</span><span>2022-08-15</span><span>楼市探索者</span></div>
-          <p class="why"><b>为什么推给她：</b>她最担心的就是这件事。让一个第三方视频把"独生子女也未必拿得全"讲清楚，比代理人自己解释更进得去。</p>
-          <div class="acts"><span class="flag ok">可转发</span><a class="btn solid" href="https://www.bilibili.com/video/BV13S4y1W7GE" target="_blank" rel="noopener">看视频</a><button class="btn" data-copy="https://www.bilibili.com/video/BV13S4y1W7GE">复制链接</button></div>
-        </article>
-
-        <article class="reco">
-          <h3><a href="https://www.bilibili.com/video/BV18o4y137CD" target="_blank" rel="noopener">父母过世留下 1 套房，独生女过户时冒出 22 位继承人</a></h3>
-          <div class="stats"><span class="play">▶ 23.8 万</span><span>赞 3256</span><span>1:05</span><span>2023-05-28</span><span>star星视频</span></div>
-          <p class="why"><b>为什么推给她：</b>温州真实案例，和她的处境几乎一模一样。这个例子能把"拖着不过户"的代价说明白，比讲道理管用。</p>
-          <div class="acts"><span class="flag ok">可转发</span><a class="btn solid" href="https://www.bilibili.com/video/BV18o4y137CD" target="_blank" rel="noopener">看视频</a><button class="btn" data-copy="https://www.bilibili.com/video/BV18o4y137CD">复制链接</button></div>
-        </article>
-
-        <article class="reco">
-          <h3><a href="https://www.bilibili.com/video/BV1y2pczJEmo" target="_blank" rel="noopener">老人录视频遗嘱将房产留给儿女，却被法院判定无效</a></h3>
-          <div class="stats"><span class="play">▶ 37.5 万</span><span>赞 9402</span><span>1:09</span><span>2025-09-14</span><span>闪电新闻</span></div>
-          <p class="why"><b>为什么推给她：</b>她说过想自己录段视频给女儿交代。这条正好提醒：形式不对，录了等于白录。</p>
-          <div class="acts"><span class="flag ok">可转发</span><a class="btn solid" href="https://www.bilibili.com/video/BV1y2pczJEmo" target="_blank" rel="noopener">看视频</a><button class="btn" data-copy="https://www.bilibili.com/video/BV1y2pczJEmo">复制链接</button></div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ 02 周建国 ═══ -->
-  <section class="section">
-    <div class="sec-rule"><span class="n">02</span><span class="line"></span><span class="lbl">家企隔离与传承</span></div>
-    <div class="cust">
-      <div class="cust-head">
-        <span class="avatar" aria-hidden="true">周</span>
-        <div class="cust-info">
-          <h2>周建国<small>55 岁 · 制造业小企业主</small></h2>
-          <p class="profile">工厂三十多个工人，企业贷着款。企业账和个人账一直混着用。一儿一女，儿子在国外读书。他担心的不是钱不够，是"厂子出事会不会连累家里，孩子分家会不会打起来"。</p>
-          <div class="tags"><span>家企隔离</span><span>债务风险</span><span>子女平分</span></div>
-        </div>
-      </div>
-      <div class="recos">
-
-        <article class="reco">
-          <h3><a href="https://www.bilibili.com/video/BV11z4y1v7oN" target="_blank" rel="noopener">子女放弃遗产，拒还父亲生前 150 万元债务！</a></h3>
-          <div class="stats"><span class="play">▶ 34.6 万</span><span>赞 1.1 万</span><span>1:16</span><span>2023-06-09</span><span>杨志峥律师</span></div>
-          <p class="why"><b>为什么推给他：</b>他最怕"父债子还"。这条把继承和债务的边界讲清楚了——继承遗产就要在遗产范围内还债，讲完他自然会问怎么隔开。</p>
-          <div class="acts"><span class="flag ok">可转发</span><a class="btn solid" href="https://www.bilibili.com/video/BV11z4y1v7oN" target="_blank" rel="noopener">看视频</a><button class="btn" data-copy="https://www.bilibili.com/video/BV11z4y1v7oN">复制链接</button></div>
-        </article>
-
-        <article class="reco">
-          <h3><a href="https://www.bilibili.com/video/BV1hUuBziEo6" target="_blank" rel="noopener">宗馥莉被起诉前景如何？信托权益纠纷法律差异是关键</a></h3>
-          <div class="stats"><span class="play">▶ 24.1 万</span><span>赞 4808</span><span>13:54</span><span>2025-07-14</span><span>老梁不郁闷</span></div>
-          <p class="why"><b>为什么推给他：</b>企业家传承的话题，新闻够热，容易起话头。看完可以顺势聊：同样是几百亿，人家为什么要提前把架构搭好。</p>
-          <div class="acts"><span class="flag ok">可转发</span><a class="btn solid" href="https://www.bilibili.com/video/BV1hUuBziEo6" target="_blank" rel="noopener">看视频</a><button class="btn" data-copy="https://www.bilibili.com/video/BV1hUuBziEo6">复制链接</button></div>
-        </article>
-
-        <article class="reco">
-          <h3><a href="https://www.bilibili.com/video/BV1aNcJeNErH" target="_blank" rel="noopener">继承 1 个亿遗产，你会做什么？</a></h3>
-          <div class="stats"><span class="play">▶ 29.2 万</span><span>赞 6992</span><span>9:53</span><span>2025-01-10</span><span>圆镜ins</span></div>
-          <p class="why"><b>为什么推给他：</b>角度偏"守富"，讲钱到手之后怎么不散掉。适合他自己看，判断客户对"下一代能不能守住"这件事有没有共鸣。</p>
-          <div class="acts"><span class="flag care">内部参考</span><a class="btn solid" href="https://www.bilibili.com/video/BV1aNcJeNErH" target="_blank" rel="noopener">看视频</a><button class="btn" data-copy="https://www.bilibili.com/video/BV1aNcJeNErH">复制链接</button></div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ 03 李文静 ═══ -->
-  <section class="section">
-    <div class="sec-rule"><span class="n">03</span><span class="line"></span><span class="lbl">再婚家庭的财产边界</span></div>
-    <div class="cust">
-      <div class="cust-head">
-        <span class="avatar" aria-hidden="true">李</span>
-        <div class="cust-info">
-          <h2>李文静<small>43 岁 · 再婚 5 年</small></h2>
-          <p class="profile">自己带一个女儿，现任丈夫也有一个儿子。名下一套房是离婚时分的。她对代理人说过：我不图他的，他也别惦记我的，我就想把房子留给我闺女，别到时候扯皮。</p>
-          <div class="tags"><span>再婚财产</span><span>继子女</span><span>遗嘱形式</span></div>
-        </div>
-      </div>
-      <div class="recos">
-
-        <article class="reco">
-          <h3><a href="https://www.bilibili.com/video/BV1f8411Y7MH" target="_blank" rel="noopener">我爸去世后，第三任老婆想让我把房子过户给她，还让我代理债务纠纷</a></h3>
-          <div class="stats"><span class="play">▶ 38.5 万</span><span>赞 6089</span><span>4:54</span><span>2022-10-16</span><span>真的想不出名儿了</span></div>
-          <p class="why"><b>为什么推给她：</b>再婚家庭最典型的冲突现场。她自己就是"带孩子的这一方"，看完会有代入感。</p>
-          <div class="acts"><span class="flag ok">可转发</span><a class="btn solid" href="https://www.bilibili.com/video/BV1f8411Y7MH" target="_blank" rel="noopener">看视频</a><button class="btn" data-copy="https://www.bilibili.com/video/BV1f8411Y7MH">复制链接</button></div>
-        </article>
-
-        <article class="reco">
-          <h3><a href="https://www.bilibili.com/video/BV1JUMP6vEop" target="_blank" rel="noopener">老父亲立遗嘱把房子留给儿子，女儿：房子是我买的，不能算遗产</a></h3>
-          <div class="stats"><span class="play">▶ 28.7 万</span><span>赞 4350</span><span>9:41</span><span>2026-07-04</span><span>大叔香克斯我</span></div>
-          <p class="why"><b>为什么推给她：</b>"出资"和"产权"不是一回事，很多再婚家庭都栽在这个认知上。她这套房是离婚时分到的，边界更需要说清楚。</p>
-          <div class="acts"><span class="flag ok">可转发</span><a class="btn solid" href="https://www.bilibili.com/video/BV1JUMP6vEop" target="_blank" rel="noopener">看视频</a><button class="btn" data-copy="https://www.bilibili.com/video/BV1JUMP6vEop">复制链接</button></div>
-        </article>
-
-        <article class="reco">
-          <h3><a href="https://www.bilibili.com/video/BV1nB4y1c7t1" target="_blank" rel="noopener">同居 17 年没资格继承 4 千万房产，保姆怒撕原配：遗嘱写的是我名字</a></h3>
-          <div class="stats"><span class="play">▶ 24.1 万</span><span>赞 4022</span><span>1:46</span><span>2021-04-30</span><span>神鸟快评</span></div>
-          <p class="why"><b>为什么推给她：</b>法院以"违背公序良俗"判遗嘱无效。她关心的是"遗嘱到底写了算不算数"，这条给了最直观的答案。</p>
-          <div class="acts"><span class="flag ok">可转发</span><a class="btn solid" href="https://www.bilibili.com/video/BV1nB4y1c7t1" target="_blank" rel="noopener">看视频</a><button class="btn" data-copy="https://www.bilibili.com/video/BV1nB4y1c7t1">复制链接</button></div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ 04 王海涛 ═══ -->
-  <section class="section">
-    <div class="sec-rule"><span class="n">04</span><span class="line"></span><span class="lbl">年轻家庭的责任缺口</span></div>
-    <div class="cust">
-      <div class="cust-head">
-        <span class="avatar" aria-hidden="true">王</span>
-        <div class="cust-info">
-          <h2>王海涛<small>38 岁 · 互联网公司技术主管</small></h2>
-          <p class="profile">孩子刚满一岁，房贷还剩 200 万，太太全职带娃。公司配了百万医疗，他自己觉得"有医保有商保，够了"。真正的缺口是：他倒下之后，家里的收入来源。</p>
-          <div class="tags"><span>重疾缺口</span><span>家庭责任</span><span>保费预算敏感</span></div>
-        </div>
-      </div>
-      <div class="recos">
-
-        <article class="reco">
-          <h3><a href="https://www.bilibili.com/video/BV1HXx96oEik" target="_blank" rel="noopener">投保 5 年重疾险，5 年后患重疾，保险公司却以"骗保"拒赔 60 万</a></h3>
-          <div class="stats"><span class="play">▶ 47.3 万</span><span>赞 8805</span><span>2:46</span><span>2026-11-04</span><span>布丁超级爱追剧</span></div>
-          <p class="why"><b>为什么推给他：</b>他一直觉得"医疗险就够了"。这条讲的是收入损失，不是医药费——正好补上他认知里缺的那一块。</p>
-          <div class="acts"><span class="flag ok">可转发</span><a class="btn solid" href="https://www.bilibili.com/video/BV1HXx96oEik" target="_blank" rel="noopener">看视频</a><button class="btn" data-copy="https://www.bilibili.com/video/BV1HXx96oEik">复制链接</button></div>
-        </article>
-
-        <article class="reco">
-          <h3><a href="https://www.bilibili.com/video/BV1GR4y1e7CJ" target="_blank" rel="noopener">最强医疗险攻略：百万医疗、中端、高端怎么选</a></h3>
-          <div class="stats"><span class="play">▶ 41.4 万</span><span>赞 3.1 万</span><span>66:35</span><span>2023-01-17</span><span>一抹地气</span></div>
-          <p class="why"><b>为什么推给他：</b>他对"公司配的医疗险"有安全感，这条能让他看到公司那份的保障上限在哪。视频很长，适合他自己挑着看。</p>
-          <div class="acts"><span class="flag ok">可转发</span><a class="btn solid" href="https://www.bilibili.com/video/BV1GR4y1e7CJ" target="_blank" rel="noopener">看视频</a><button class="btn" data-copy="https://www.bilibili.com/video/BV1GR4y1e7CJ">复制链接</button></div>
-        </article>
-
-        <article class="reco">
-          <h3><a href="https://www.bilibili.com/video/BV1w5411u7Wq" target="_blank" rel="noopener">拒赔，我们是专业的！重疾险理赔员拒赔手册（上）</a></h3>
-          <div class="stats"><span class="play">▶ 117 万</span><span>赞 6.7 万</span><span>11:13</span><span>2021-06-09</span><span>全球档案馆</span></div>
-          <p class="why"><b>为什么推给他：</b>他年轻、爱自己做功课，大概率已经在网上刷到过这类内容。代理人得先知道他看到的是什么，才能接住他的顾虑。</p>
-          <div class="acts"><span class="flag care">内部参考</span><a class="btn solid" href="https://www.bilibili.com/video/BV1w5411u7Wq" target="_blank" rel="noopener">看视频</a><button class="btn" data-copy="https://www.bilibili.com/video/BV1w5411u7Wq">复制链接</button></div>
-        </article>
-
-      </div>
-    </div>
-  </section>
+  <div class="ep-head-bar">
+    <h2>今日推荐</h2>
+    <span id="recoCount"></span>
+  </div>
+  <div class="reco-desc" id="recoDesc"></div>
+  <ul class="reco" id="recoList"></ul>
 
   <div class="foot">
     <b>关于这一页</b><br>
-    客户是虚构的，用于演示"按画像选片"这件事该长什么样。视频是真实存在的 B 站内容，播放量和点赞数是抓取时的数据。<br><br>
-    标<b>可转发</b>的是内容和立场适合让客户看到的；标<b>内部参考</b>的多是批评行业的报道，代理人自己看懂客户的顾虑有用，但直接转会给客户会反噬。<br><br>
-    每条下面那句"为什么推给他"是选片的核心——视频本身谁都能搜到，值钱的是"这个人的这个处境，为什么要看这一条"。
+    客户是虚构的，用于演示"按画像选片"。视频是真实存在的 B 站内容，播放和点赞是抓取时的数据。<br><br>
+    <b>为什么能直接在页面里播：</b>用的是 B 站官方的嵌入播放器（player.bilibili.com），不是把视频搬到别处——内容仍由 B 站提供、由 B 站计播放，版权归原 UP 主。<br><br>
+    标<b>可转发</b>的适合让客户看到；标<b>内部参考</b>的多是批评行业的报道，代理人自己看得有用，转给客户会反噬。
   </div>
 
 </div>
+
+<!-- 添加客户 -->
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <h3 id="sheetTitle">添加客户</h3>
+    <div class="field">
+      <label for="fName">称呼</label>
+      <input id="fName" placeholder="如：赵敏" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="fMeta">年龄与职业</label>
+      <input id="fMeta" placeholder="如：38 岁 · 全职妈妈" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="fProfile">客户画像 · 越具体越准</label>
+      <textarea id="fProfile" placeholder="家庭结构、资产、已买过什么、最担心什么、提过什么话"></textarea>
+    </div>
+    <div class="field">
+      <label for="fTags">关注点 · 用逗号分隔（可留空，系统会从画像里提取）</label>
+      <input id="fTags" placeholder="如：遗嘱, 房产, 继承" autocomplete="off">
+    </div>
+    <div class="sheet-acts">
+      <button type="button" data-close>取消</button>
+      <button class="primary" id="fSave" type="button">保存并匹配</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
+
 <script>
 (function(){
-  var toast = document.getElementById('toast'), t;
-  function show(msg){
-    toast.textContent = msg;
-    toast.classList.add('show');
-    clearTimeout(t);
-    t = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+  'use strict';
+
+  /* ───────── 视频池 ───────── */
+  var VIDEOS = [
+    { bvid:'BV13S4y1W7GE', title:'独生子女可能无法继承父母房产了，"继承权"新规来了', author:'楼市探索者', play:525137, like:5715, dur:'6:41', date:'2022-08-15',
+      tags:['独生子女','继承','房产','新规'], use:'forward', covers:'讲独生子女继承的常见误区' },
+    { bvid:'BV18o4y137CD', title:'父母过世留下 1 套房，独生女过户时冒出 22 位继承人', author:'star星视频', play:237902, like:3256, dur:'1:05', date:'2023-05-28',
+      tags:['独生子女','继承','房产','过户','公证'], use:'forward', covers:'讲拖着不过户的代价' },
+    { bvid:'BV1y2pczJEmo', title:'老人录视频遗嘱将房产留给儿女，却被法院判定无效', author:'闪电新闻', play:374881, like:9402, dur:'1:09', date:'2025-09-14',
+      tags:['遗嘱','形式','法院','无效','房产'], use:'forward', covers:'讲遗嘱形式不合规等于白做' },
+    { bvid:'BV1SV411K7Bz', title:'7 月 1 号起，独生子女不能继承全部遗产！', author:'张小文说', play:461089, like:1850, dur:'3:52', date:'2023-07-11',
+      tags:['独生子女','继承','法定继承'], use:'forward', covers:'讲法定继承顺序下的常见情形' },
+    { bvid:'BV11z4y1v7oN', title:'子女放弃遗产，拒还父亲生前 150 万元债务！', author:'杨志峥律师', play:346069, like:10864, dur:'1:16', date:'2023-06-09',
+      tags:['债务','继承','遗产范围'], use:'forward', covers:'讲继承和债务的边界' },
+    { bvid:'BV1hUuBziEo6', title:'宗馥莉被起诉前景如何？信托权益纠纷法律差异是关键', author:'老梁不郁闷', play:240627, like:4808, dur:'13:54', date:'2025-07-14',
+      tags:['企业家','信托','传承','继承'], use:'forward', covers:'讲企业家传承与信托架构' },
+    { bvid:'BV1aNcJeNErH', title:'继承 1 个亿遗产，你会做什么？', author:'圆镜ins', play:292209, like:6992, dur:'9:53', date:'2025-01-10',
+      tags:['财富','传承','守富'], use:'internal', covers:'讲钱到手之后怎么不散掉' },
+    { bvid:'BV1JUMP6vEop', title:'老父亲立遗嘱把房子留给儿子，女儿：房子是我买的，不能算遗产', author:'大叔香克斯我', play:287411, like:4350, dur:'9:41', date:'2026-07-04',
+      tags:['出资','产权','遗嘱','继承','房产'], use:'forward', covers:'讲出资和产权不是一回事' },
+    { bvid:'BV1nB4y1c7t1', title:'同居 17 年没资格继承 4 千万房产，保姆怒撕原配：遗嘱写的是我名字', author:'神鸟快评', play:241484, like:4022, dur:'1:46', date:'2021-04-30',
+      tags:['遗嘱','公序良俗','无效','房产'], use:'forward', covers:'讲遗嘱自由的边界' },
+    { bvid:'BV1f8411Y7MH', title:'我爸去世后，第三任老婆想让我把房子过户给她', author:'真的想不出名儿了', play:385124, like:6089, dur:'4:54', date:'2022-10-16',
+      tags:['再婚','继母','房产','债务','继承'], use:'forward', covers:'再婚家庭最典型的冲突现场' },
+    { bvid:'BV1HXx96oEik', title:'投保 5 年重疾险，5 年后患重疾，保险公司却以"骗保"拒赔 60 万', author:'布丁超级爱追剧', play:473240, like:8805, dur:'2:46', date:'2026-11-04',
+      tags:['重疾险','拒赔','如实告知','理赔'], use:'forward', covers:'讲的是收入损失，不是医药费' },
+    { bvid:'BV1GR4y1e7CJ', title:'最强医疗险攻略：百万医疗、中端、高端怎么选', author:'一抹地气', play:414411, like:30541, dur:'66:35', date:'2023-01-17',
+      tags:['医疗险','百万医疗','选购','保险'], use:'forward', covers:'讲医疗险的保障上限在哪' },
+    { bvid:'BV1w5411u7Wq', title:'拒赔，我们是专业的！重疾险理赔员拒赔手册（上）', author:'全球档案馆', play:1170401, like:67006, dur:'11:13', date:'2021-06-09',
+      tags:['重疾险','拒赔','条款','理赔'], use:'internal', covers:'拆解重疾险的拒赔逻辑' },
+    { bvid:'BV18V41147BU', title:'拒赔，我们是专业的！重疾险理赔员拒赔手册（下）', author:'全球档案馆', play:389781, like:27566, dur:'22:48', date:'2021-06-11',
+      tags:['重疾险','拒赔','条款','理赔'], use:'internal', covers:'继续拆解常见拒赔理由' },
+    { bvid:'BV12m411o75P', title:'你的定期存款为啥变保险理财了？存钱技巧大汇总', author:'邢大韵', play:828604, like:94761, dur:'1:37', date:'2024-03-06',
+      tags:['销售误导','保险理财','储蓄','保险'], use:'internal', covers:'讲存单变保单的套路' },
+    { bvid:'BV1M24y1P7Bu', title:'保险避坑指南：千万不要碰这三种保险！', author:'全嘻嘻', play:599867, like:13811, dur:'27:29', date:'2023-06-02',
+      tags:['保险','配置','避坑'], use:'internal', covers:'讲保险配置的常见坑' },
+    { bvid:'BV1fqhB6JEwF', title:'小米 SU7 磕底盘电池，全损 33.5 万案例', author:'阿泽讲全损', play:525065, like:8414, dur:'3:51', date:'2026-09-21',
+      tags:['车险','理赔','全损'], use:'forward', covers:'拆解车险理赔谈判' }
+  ];
+
+  /* ───────── 客户池 ───────── */
+  var CUSTOMERS = [
+    {
+      id:'chen',
+      name:'陈淑芬', meta:'62 岁 · 退休教师',
+      profile:'老伴去世三年，名下一套房、存款约 120 万。独生女已婚，在外地生活。她反复问的一句话是："我这房子，将来我闺女能不能顺顺利利拿到？"',
+      tags:['独生子女','继承','房产','遗嘱','过户'],
+      reasons:{
+        'BV18o4y137CD':'她最担心的就是这件事。温州真实案例，和她的处境几乎一模一样，能把"拖着不过户"的代价说明白。',
+        'BV13S4y1W7GE':'让第三方视频把"独生子女也未必拿得全"讲清楚，比代理人自己解释更进得去。',
+        'BV1y2pczJEmo':'她说过想自己录段视频给女儿交代。这条正好提醒：形式不对，录了等于白录。'
+      }
+    },
+    {
+      id:'zhou',
+      name:'周建国', meta:'55 岁 · 制造业小企业主',
+      profile:'工厂三十多个工人，企业贷着款，企业账和个人账一直混着用。一儿一女，儿子在国外读书。担心的不是钱不够，是"厂子出事会不会连累家里，孩子分家会不会打起来"。',
+      tags:['企业家','债务','传承','信托','继承'],
+      reasons:{
+        'BV11z4y1v7oN':'他最怕"父债子还"。这条把继承和债务的边界讲清楚了，讲完他自然会问怎么隔开。',
+        'BV1hUuBziEo6':'企业家传承的话题，新闻够热，容易起话头。看完可以顺势聊：人家为什么提前把架构搭好。',
+        'BV1aNcJeNErH':'角度偏"守富"，讲钱到手之后怎么不散掉。适合他自己看，判断客户对"下一代能不能守住"有没有共鸣。'
+      }
+    },
+    {
+      id:'li',
+      name:'李文静', meta:'43 岁 · 再婚 5 年',
+      profile:'自己带一个女儿，现任丈夫也有一个儿子。名下一套房是离婚时分的。她对代理人说过：我不图他的，他也别惦记我的，我就想把房子留给我闺女，别到时候扯皮。',
+      tags:['再婚','遗嘱','继承','产权','出资'],
+      reasons:{
+        'BV1f8411Y7MH':'再婚家庭最典型的冲突现场。她自己就是"带孩子的这一方"，看完会有代入感。',
+        'BV1JUMP6vEop':'"出资"和"产权"不是一回事，很多再婚家庭都栽在这个认知上。',
+        'BV1nB4y1c7t1':'法院以"违背公序良俗"判遗嘱无效。她关心"遗嘱写了算不算数"，这条给了最直观的答案。'
+      }
+    },
+    {
+      id:'wang',
+      name:'王海涛', meta:'38 岁 · 互联网技术主管',
+      profile:'孩子刚满一岁，房贷还剩 200 万，太太全职带娃。公司配了百万医疗，他自己觉得"有医保有商保，够了"。真正的缺口是：他倒下之后，家里的收入来源。',
+      tags:['重疾险','医疗险','家庭责任','理赔','拒赔'],
+      reasons:{
+        'BV1HXx96oEik':'他一直觉得"医疗险就够了"。这条讲的是收入损失，不是医药费，正好补上认知里缺的那块。',
+        'BV1GR4y1e7CJ':'他对"公司配的医疗险"有安全感，这条能让他看到公司那份的保障上限在哪。',
+        'BV1w5411u7Wq':'他年轻、爱自己做功课，大概率刷到过这类内容。代理人得先知道他看到的是什么。'
+      }
+    }
+  ];
+
+  /* ───────── 状态 ───────── */
+  var state = { currentId: 'chen', view: 'admin' };
+  var STORE_KEY = 'video-reco-customers-v1';
+
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var fmt = function(n){ return n >= 10000 ? (n/10000).toFixed(1).replace(/\.0$/,'') + '万' : String(n || 0); };
+
+  /* ───────── 本地持久化 ───────── */
+  function loadStore(){
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if(!raw) return;
+      var saved = JSON.parse(raw);
+      if(!Array.isArray(saved) || !saved.length) return;
+      CUSTOMERS = saved;
+    } catch(e) {}
   }
+  function saveStore(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(CUSTOMERS)); } catch(e) {}
+  }
+
+  /* ───────── 匹配 ───────── */
+  var VOCAB = ['独生子女','继承','房产','遗嘱','过户','公证','债务','企业家','信托','传承','守富','出资','产权','公序良俗','再婚','继母','重疾险','医疗险','百万医疗','理赔','拒赔','如实告知','保险理财','销售误导','保险','车险','全损','养老','家庭责任','储蓄','配置','避坑','法院','无效','法定继承','新规'];
+
+  function extractTags(text){
+    var hit = [];
+    for(var i=0;i<VOCAB.length;i++){ if(text.indexOf(VOCAB[i]) >= 0) hit.push(VOCAB[i]); }
+    return hit;
+  }
+
+  function score(customer, video){
+    var text = (customer.profile || '') + ' ' + (customer.tags || []).join(' ');
+    var s = 0, matched = [];
+    for(var i=0;i<video.tags.length;i++){
+      var t = video.tags[i];
+      if(text.indexOf(t) >= 0){
+        s += text.indexOf(t) >= 0 && (customer.tags||[]).indexOf(t) >= 0 ? 4 : 2;
+        matched.push(t);
+      }
+    }
+    return { s: s, matched: matched };
+  }
+
+  function recommend(customer){
+    var list = VIDEOS.map(function(v){
+      var r = score(customer, v);
+      return { v: v, s: r.s, matched: r.matched };
+    });
+    list.sort(function(a,b){ return b.s - a.s || b.v.play - a.v.play; });
+    var picked = list.filter(function(x){ return x.s > 0; }).slice(0, 4);
+    if(picked.length < 3) picked = list.slice(0, 3);
+    return picked;
+  }
+
+  /* ───────── 渲染 ───────── */
+  function currentCustomer(){ return CUSTOMERS.filter(function(c){ return c.id === state.currentId; })[0] || CUSTOMERS[0]; }
+
+  function renderChips(){
+    var box = $('custChips');
+    box.innerHTML = CUSTOMERS.map(function(c){
+      return '<button class="chip" data-cust="' + esc(c.id) + '" aria-pressed="' + (c.id === state.currentId) + '">'
+        + '<span class="ini">' + esc((c.name || '?').slice(0,1)) + '</span>'
+        + '<span class="nm">' + esc(c.name) + '</span></button>';
+    }).join('') + '<button class="chip add" id="addCust" type="button">+ 添加客户</button>';
+  }
+
+  function renderCustomer(){
+    var c = currentCustomer();
+    $('showCover').textContent = (c.name || '?').slice(0,1);
+    $('showName').textContent = c.name || '未命名';
+    $('showSub').textContent = c.meta || '';
+    $('profile').textContent = c.profile || '还没有写画像。点右边「编辑备忘」，写几句客户的具体情况，下面的推荐会立刻跟着变。';
+    $('memoInput').value = c.profile || '';
+    $('panelNow').textContent = (c.name || '') + (c.meta ? ' · ' + c.meta.split('·')[0].trim() : '');
+    renderTags(c);
+  }
+
+  function renderTags(c){
+    var tags = (c.tags && c.tags.length) ? c.tags : extractTags(c.profile || '');
+    $('memoTags').innerHTML = tags.map(function(t){ return '<span>' + esc(t) + '</span>'; }).join('');
+  }
+
+  function renderRecos(){
+    var c = currentCustomer();
+    var picked = recommend(c);
+    var all = VIDEOS.length;
+
+    $('recoCount').textContent = picked.length + ' / ' + all + ' 条素材';
+    $('recoDesc').textContent = '按「' + (c.name || '当前客户') + '」的画像从素材池里排出来的，越靠前越贴。改画像会立刻重排。';
+
+    $('recoList').innerHTML = picked.map(function(item){
+      var v = item.v;
+      var reason = (c.reasons && c.reasons[v.bvid])
+        ? c.reasons[v.bvid]
+        : (item.matched.length
+            ? '画像里提到「' + item.matched.slice(0,2).join('」「') + '」，这条正好' + v.covers + '。'
+            : '和这个客户的处境有交集，先看看再决定。');
+      var flag = v.use === 'internal'
+        ? '<span class="flag care">内部参考</span>'
+        : '<span class="flag ok">可转发</span>';
+      return '<li class="ep" data-ep="' + esc(v.bvid) + '">'
+        + '<h3><button type="button" data-play="' + esc(v.bvid) + '">' + esc(v.title) + '</button></h3>'
+        + '<div class="stats"><span class="play">▶ ' + fmt(v.play) + '</span><span>赞 ' + fmt(v.like) + '</span><span>' + esc(v.dur) + '</span><span>' + esc(v.date) + '</span><span>' + esc(v.author) + '</span></div>'
+        + '<p class="why"><b>为什么推给' + esc((c.name||'他').slice(-2)) + '：</b>' + esc(reason) + '</p>'
+        + '<div class="acts">' + flag
+        + '<button class="btn solid" type="button" data-play="' + esc(v.bvid) + '">播放</button>'
+        + '<button class="btn" type="button" data-copy="https://www.bilibili.com/video/' + esc(v.bvid) + '">复制链接</button>'
+        + '</div></li>';
+    }).join('');
+  }
+
+  function renderAll(){ renderChips(); renderCustomer(); renderRecos(); }
+
+  /* ───────── 播放器 ───────── */
+  function togglePlayer(bvid){
+    var li = document.querySelector('[data-ep="' + bvid + '"]');
+    if(!li) return;
+    var existing = li.querySelector('.player');
+    if(existing){ existing.remove(); return; }
+    // 同一时间只留一个播放器
+    var others = document.querySelectorAll('.player');
+    for(var i=0;i<others.length;i++) others[i].remove();
+
+    var div = document.createElement('div');
+    div.className = 'player';
+    div.innerHTML = '<div class="ratio"><iframe src="https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(bvid)
+      + '&page=1&high_quality=1&danmaku=0&autoplay=0" allowfullscreen="true" scrolling="no" frameborder="0" referrerpolicy="no-referrer-when-downgrade"></iframe></div>'
+      + '<div class="player-bar"><span>内容由 B 站提供 · 原 UP 主版权</span><span style="flex:1"></span>'
+      + '<a href="https://www.bilibili.com/video/' + esc(bvid) + '" target="_blank" rel="noopener">在浏览器打开</a></div>';
+    li.appendChild(div);
+    div.scrollIntoView({ behavior:'smooth', block:'center' });
+  }
+
+  /* ───────── 交互 ───────── */
+  $('panelToggle').addEventListener('click', function(){
+    var open = this.getAttribute('aria-expanded') === 'true';
+    this.setAttribute('aria-expanded', String(!open));
+    $('panelBody').hidden = open;
+  });
+
+  document.addEventListener('click', function(e){
+    var t = e.target;
+
+    var chip = t.closest && t.closest('[data-cust]');
+    if(chip){
+      state.currentId = chip.getAttribute('data-cust');
+      renderAll();
+      return;
+    }
+    if(t.closest && t.closest('#addCust')){ openSheet(); return; }
+    if(t.closest && t.closest('[data-close]')){ closeSheet(); return; }
+
+    var play = t.closest && t.closest('[data-play]');
+    if(play){ togglePlayer(play.getAttribute('data-play')); return; }
+
+    var copyBtn = t.closest && t.closest('[data-copy]');
+    if(copyBtn){ copyText(copyBtn.getAttribute('data-copy')); return; }
+  });
+
+  $('memoEdit').addEventListener('click', function(){
+    $('memoBox').hidden = false;
+    $('memoInput').focus();
+  });
+  $('memoCancel').addEventListener('click', function(){
+    $('memoBox').hidden = true;
+    $('memoInput').value = currentCustomer().profile || '';
+  });
+  $('memoSave').addEventListener('click', function(){
+    var c = currentCustomer();
+    c.profile = $('memoInput').value.trim();
+    c.tags = extractTags(c.profile);
+    saveStore();
+    $('memoBox').hidden = true;
+    renderAll();
+    toast('已保存，推荐已按新画像重排');
+  });
+
+  // 实时：输入时就按新画像重排
+  var liveTimer = null;
+  $('memoInput').addEventListener('input', function(){
+    clearTimeout(liveTimer);
+    var text = this.value;
+    liveTimer = setTimeout(function(){
+      var draft = { profile: text, tags: extractTags(text), name: currentCustomer().name };
+      renderTags(draft);
+      renderRecosFor(draft);
+    }, 260);
+  });
+
+  function renderRecosFor(customerLike){
+    var picked = recommend(customerLike);
+    var all = VIDEOS.length;
+    $('recoCount').textContent = picked.length + ' / ' + all + ' 条素材';
+    $('recoDesc').textContent = '实时预览：正在按输入框里的文字重排，保存后才会记住。';
+    var c = currentCustomer();
+    $('recoList').innerHTML = picked.map(function(item){
+      var v = item.v;
+      var reason = (c.reasons && c.reasons[v.bvid]) || (item.matched.length
+        ? '画像里提到「' + item.matched.slice(0,2).join('」「') + '」，这条正好' + v.covers + '。'
+        : '和这个客户的处境有交集，先看看再决定。');
+      var flag = v.use === 'internal' ? '<span class="flag care">内部参考</span>' : '<span class="flag ok">可转发</span>';
+      return '<li class="ep" data-ep="' + esc(v.bvid) + '">'
+        + '<h3><button type="button" data-play="' + esc(v.bvid) + '">' + esc(v.title) + '</button></h3>'
+        + '<div class="stats"><span class="play">▶ ' + fmt(v.play) + '</span><span>赞 ' + fmt(v.like) + '</span><span>' + esc(v.dur) + '</span><span>' + esc(v.date) + '</span><span>' + esc(v.author) + '</span></div>'
+        + '<p class="why"><b>为什么推给' + esc((c.name||'他').slice(-2)) + '：</b>' + esc(reason) + '</p>'
+        + '<div class="acts">' + flag
+        + '<button class="btn solid" type="button" data-play="' + esc(v.bvid) + '">播放</button>'
+        + '<button class="btn" type="button" data-copy="https://www.bilibili.com/video/' + esc(v.bvid) + '">复制链接</button>'
+        + '</div></li>';
+    }).join('');
+  }
+
+  /* ───────── 添加客户 ───────── */
+  function openSheet(){
+    $('sheet').classList.add('open');
+    $('sheet').setAttribute('aria-hidden', 'false');
+    $('fName').value = ''; $('fMeta').value = ''; $('fProfile').value = ''; $('fTags').value = '';
+    setTimeout(function(){ $('fName').focus(); }, 60);
+  }
+  function closeSheet(){
+    $('sheet').classList.remove('open');
+    $('sheet').setAttribute('aria-hidden', 'true');
+  }
+  $('fSave').addEventListener('click', function(){
+    var name = $('fName').value.trim();
+    if(!name){ toast('至少写个称呼'); $('fName').focus(); return; }
+    var profile = $('fProfile').value.trim();
+    var tagsRaw = $('fTags').value.trim();
+    var tags = tagsRaw
+      ? tagsRaw.split(/[,，、\s]+/).filter(Boolean)
+      : extractTags(profile);
+    var c = {
+      id: 'c' + Date.now(),
+      name: name,
+      meta: $('fMeta').value.trim(),
+      profile: profile,
+      tags: tags,
+      reasons: {}
+    };
+    CUSTOMERS.push(c);
+    saveStore();
+    state.currentId = c.id;
+    closeSheet();
+    renderAll();
+    toast('已添加「' + name + '」，推荐已生成');
+  });
+
+  /* ───────── 视角切换 ───────── */
+  $('vAdmin').addEventListener('click', function(){ setView('admin'); });
+  $('vClient').addEventListener('click', function(){ setView('client'); });
+  function setView(v){
+    state.view = v;
+    document.body.setAttribute('data-view', v);
+    $('vAdmin').setAttribute('aria-pressed', String(v === 'admin'));
+    $('vClient').setAttribute('aria-pressed', String(v === 'client'));
+  }
+
+  /* ───────── 复制 ───────── */
   function fallbackCopy(text){
     var ta = document.createElement('textarea');
     ta.value = text; ta.setAttribute('readonly','');
     ta.style.position='fixed'; ta.style.top='-2000px'; ta.style.opacity='0';
     document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
-    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    var ok=false; try{ ok = document.execCommand('copy'); }catch(e){}
     document.body.removeChild(ta); return ok;
   }
-  document.addEventListener('click', function(e){
-    var b = e.target.closest ? e.target.closest('[data-copy]') : null;
-    if(!b) return;
-    var text = b.getAttribute('data-copy');
+  function copyText(text){
     if(navigator.clipboard && window.isSecureContext){
-      navigator.clipboard.writeText(text).then(function(){ show('已复制链接'); }, function(){ show(fallbackCopy(text)?'已复制链接':'复制失败，请手动选中'); });
+      navigator.clipboard.writeText(text).then(function(){ toast('已复制链接'); }, function(){ toast(fallbackCopy(text) ? '已复制链接' : '复制失败，请手动选中'); });
     } else {
-      show(fallbackCopy(text)?'已复制链接':'复制失败，请手动选中');
+      toast(fallbackCopy(text) ? '已复制链接' : '复制失败，请手动选中');
     }
-  });
+  }
+
+  /* ───────── 提示 ───────── */
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 1800);
+  }
+
+  /* ───────── 启动 ───────── */
+  loadStore();
+  if(!CUSTOMERS.some(function(c){ return c.id === state.currentId; })) state.currentId = CUSTOMERS[0].id;
+  renderAll();
 })();
 </script>
 </body>
