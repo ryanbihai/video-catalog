@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>三甲医院视频介绍</title>
+<style>
+:root{
+  --bg:#F4F6F8;
+  --surface:#FFFFFF;
+  --surface-2:#EBEFF4;
+  --fg:#111820;
+  --muted:#5D6877;
+  --line:#E0E5EC;
+  --brand:#1B4A73;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1218; --surface:#161D26; --surface-2:#1F2833; --fg:#E7ECF3; --muted:#95A1B1;
+    --line:#2A3440; --brand:#82B0DC;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1218; --surface:#161D26; --surface-2:#1F2833; --fg:#E7ECF3; --muted:#95A1B1;
+  --line:#2A3440; --brand:#82B0DC;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-bottom:max(36px, env(safe-area-inset-bottom, 0px));
+}
+.wrap{max-width:600px;margin:0 auto;padding-block:30px 0}
+
+.eyebrow{
+  font-size:12px;letter-spacing:.16em;color:var(--muted);
+  font-weight:600;margin:0 0 10px;
+}
+h1{
+  font-size:27px;line-height:1.24;margin:0 0 10px;
+  letter-spacing:-.015em;text-wrap:balance;
+}
+.dek{margin:0;color:var(--muted);font-size:15px}
+
+.list{display:grid;gap:12px;margin-top:24px}
+
+.card{
+  display:grid;
+  grid-template-columns:92px 1fr 20px;
+  align-items:center;
+  gap:14px;
+  padding:12px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  text-decoration:none;
+  color:inherit;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .12s ease, border-color .12s ease;
+}
+.card:active{transform:scale(.985)}
+.card:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+.cover{
+  position:relative;
+  width:92px;height:92px;
+  border-radius:12px;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--c1,#1B4A73),var(--c2,#0C2A42));
+  overflow:hidden;
+}
+.cover .char{
+  font-size:34px;font-weight:700;color:rgba(255,255,255,.94);
+  font-family:"Songti SC","STSong","SimSun",serif;
+  line-height:1;
+  transform:translateY(-2px);
+}
+.cover .play{
+  position:absolute;
+  right:7px;bottom:7px;
+  width:22px;height:22px;border-radius:50%;
+  background:rgba(255,255,255,.94);
+  display:grid;place-items:center;
+}
+.cover .play::after{
+  content:"";
+  display:block;
+  width:0;height:0;
+  border-style:solid;
+  border-width:4.5px 0 4.5px 7.5px;
+  border-color:transparent transparent transparent #1B2430;
+  margin-left:2px;
+}
+
+.body{min-width:0}
+.body h2{
+  font-size:16.5px;font-weight:650;line-height:1.35;
+  margin:0 0 5px;letter-spacing:-.01em;
+  text-wrap:balance;
+}
+.body p{
+  margin:0;font-size:13px;color:var(--muted);
+  display:flex;align-items:center;gap:6px;
+}
+.body .dot{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.55}
+.arrow{
+  font-size:20px;color:var(--muted);line-height:1;
+  opacity:.7;
+}
+
+.foot{
+  margin-top:26px;padding-top:18px;
+  border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--muted);line-height:1.7;
+}
+.foot details{margin-top:8px}
+.foot summary{cursor:pointer;color:var(--brand);font-size:12.5px;outline:none}
+.foot summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.foot .raw{
+  margin-top:8px;display:grid;gap:6px;
+}
+.foot .raw code{
+  display:block;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:11.5px;word-break:break-all;
+  -webkit-user-select:text;user-select:text;
+  color:var(--muted);
+}
+@media (max-width:380px){
+  .card{grid-template-columns:80px 1fr 16px;gap:12px}
+  .cover{width:80px;height:80px}
+  h1{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .card{transition:none}
+  .card:active{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">视频号 · 内容目录</p>
+    <h1>三甲医院介绍</h1>
+    <p class="dek">点开任意一家，直接播放，不用复制链接。</p>
+  </header>
+
+  <!-- ↓↓↓ 换内容就改这里：每张卡是一个 <a>，href 换成对应视频号的 sph 链接 ↓↓↓ -->
+  <nav class="list" aria-label="视频目录">
+
+    <a class="card" href="https://weixin.qq.com/sph/Aop7eaElBa">
+      <span class="cover" style="--c1:#1F6F6B;--c2:#0B3A37" aria-hidden="true">
+        <span class="char">济</span><span class="play"></span>
+      </span>
+      <span class="body">
+        <h2>济南三甲医院</h2>
+        <p><span>点击观看视频</span></p>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+
+    <a class="card" href="https://weixin.qq.com/sph/AtS8gOlQUd">
+      <span class="cover" style="--c1:#8C3F4E;--c2:#4A1B25" aria-hidden="true">
+        <span class="char">沈</span><span class="play"></span>
+      </span>
+      <span class="body">
+        <h2>沈阳三甲医院</h2>
+        <p><span>点击观看视频</span></p>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+
+    <a class="card" href="https://weixin.qq.com/sph/A77oy3QKXo">
+      <span class="cover" style="--c1:#2C5885;--c2:#122C47" aria-hidden="true">
+        <span class="char">天</span><span class="play"></span>
+      </span>
+      <span class="body">
+        <h2>天津三甲医院</h2>
+        <p><span>点击观看视频</span></p>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+
+  </nav>
+  <!-- ↑↑↑ 数据结束 ↑↑↑ -->
+
+  <footer class="foot">
+    <p>视频内容来自微信视频号，点击后直接在微信内播放。</p>
+    <details>
+      <summary>打不开时，长按复制备用链接</summary>
+      <div class="raw">
+        <code>济南　https://weixin.qq.com/sph/Aop7eaElBa</code>
+        <code>沈阳　https://weixin.qq.com/sph/AtS8gOlQUd</code>
+        <code>天津　https://weixin.qq.com/sph/A77oy3QKXo</code>
+        <p>如果哪一条点开提示内容不存在，多半是原视频已下架，需要换一条。</p>
+      </div>
+    </details>
+  </footer>
+
+</div>
+</body>
+</html>
